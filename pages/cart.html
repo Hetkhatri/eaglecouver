@@ -1,0 +1,125 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Your Bag â€” Eaglecouver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  <meta property="og:title" content="Eaglecouver - The art of quiet presence" />
+    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
+</head>
+  <body>
+    <main>
+      <section
+        class="container-luxe"
+        style="padding: 4rem 1.5rem"
+        id="cart-root"
+      ></section>
+    </main>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/shop.js"></script>
+    <script src="../js/ui.js"></script>
+    <script>
+      window.mountLayout();
+
+      function render() {
+        const root = document.getElementById("cart-root");
+        const items = window.Shop.itemsDetailed();
+        if (items.length === 0) {
+          root.innerHTML = `
+        <div class="center" style="padding:8rem 0">
+          <p class="eyebrow">Your bag</p>
+          <h1 class="font-serif" style="font-size:clamp(3rem,7vw,4rem);margin-top:1rem">A quiet bag.</h1>
+          <p class="text-muted" style="margin-top:1.5rem;max-width:32rem;margin-left:auto;margin-right:auto">You haven't selected any pieces yet. Begin with our latest arrivals or revisit the eaglecouver.</p>
+          <a href="./shop.html" class="btn-luxe" style="margin-top:2.5rem"><span>Discover the collection</span></a>
+        </div>`;
+          return;
+        }
+
+        const subtotal = window.Shop.subtotal();
+        const shipping = subtotal >= 500 || subtotal === 0 ? 0 : 25;
+        const total = subtotal + shipping;
+
+        root.innerHTML = `
+      <p class="eyebrow">Your bag</p>
+      <h1 class="font-serif" style="font-size:clamp(2.25rem,5vw,3rem);margin-top:.75rem;margin-bottom:3rem">Selected pieces.</h1>
+      <div class="cart-grid">
+        <div class="cart-list">
+          ${items
+            .map(
+              ({ item, product }) => `
+            <div class="cart-item" data-key="${item.id}__${item.size}">
+                <a href="./product.html?id=${product.id}" class="thumb"><img src="../${product.front}" alt="${product.name}"/></a>
+              <div class="body">
+                <div class="top">
+                  <div>
+                    <p class="eyebrow">${product.category}</p>
+                    <a href="./product.html?id=${product.id}"><h3 class="link-underline" style="display:inline-block">${product.name}</h3></a>
+                    <p class="size-line">Size Â· ${item.size}</p>
+                  </div>
+                  <p class="tabular" style="font-size:14px">${window.formatPrice(product.price * item.qty)}</p>
+                </div>
+                <div class="bottom">
+                  <div class="qty-sm">
+                    <button data-act="dec" aria-label="Decrease">${ICONS.minus}</button>
+                    <span>${item.qty}</span>
+                    <button data-act="inc" aria-label="Increase">${ICONS.plus}</button>
+                  </div>
+                  <button class="remove-btn" data-act="rm">${ICONS.x} Remove</button>
+                </div>
+              </div>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+        <aside class="summary">
+          <p class="eyebrow">Order summary</p>
+          <h2>Total</h2>
+          <dl>
+            <div><dt>Subtotal</dt><dd class="tabular">${window.formatPrice(subtotal)}</dd></div>
+            <div><dt>Shipping</dt><dd class="tabular">${shipping === 0 ? "Complimentary" : window.formatPrice(shipping)}</dd></div>
+            <div style="color:var(--muted-foreground)"><dt>Estimated tax</dt><dd>Calculated at checkout</dd></div>
+          </dl>
+          <div class="total"><span>Total</span><span class="tabular">${window.formatPrice(total)}</span></div>
+          <a href="./checkout.html" class="btn-luxe btn-full" style="margin-top:2rem"><span>Proceed to checkout</span></a>
+          <a href="./shop.html" class="link-underline" style="display:block;text-align:center;margin-top:1rem;font-size:11px;text-transform:uppercase;letter-spacing:.2em">Continue browsing</a>
+        </aside>
+      </div>
+    `;
+
+        document.querySelectorAll(".cart-item").forEach((row) => {
+          const [id, size] = row.dataset.key.split("__");
+          const it = window.Shop.getCart().find(
+            (x) => x.id === id && x.size === size,
+          );
+          row.querySelector('[data-act="dec"]').onclick = () => {
+            window.Shop.updateQty(id, size, it.qty - 1);
+            render();
+          };
+          row.querySelector('[data-act="inc"]').onclick = () => {
+            window.Shop.updateQty(id, size, it.qty + 1);
+            render();
+          };
+          row.querySelector('[data-act="rm"]').onclick = () => {
+            window.Shop.removeFromCart(id, size);
+            render();
+          };
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
+
+

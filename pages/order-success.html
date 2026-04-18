@@ -1,0 +1,75 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Order Confirmed â€” Eaglecouver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
+    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
+</head>
+<body>
+<main>
+  <section class="container-luxe success-wrap" id="root"></section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/shop.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.mountLayout();
+
+  const id = window.qs("id") || "AURE-XXXXXX";
+  let order = null;
+  try { order = JSON.parse(sessionStorage.getItem("ma_last_order")); } catch {}
+
+  const root = document.getElementById("root");
+  root.innerHTML = `
+    <div class="check">${ICONS.check}</div>
+    <p class="eyebrow" style="margin-top:2rem">Confirmation</p>
+    <h1 class="font-serif">Thank you.</h1>
+    <p>Your order has been received. A confirmation has been sent to your inbox, and our studio will prepare your pieces with care.</p>
+    <p class="eyebrow" style="margin-top:2rem">Order reference</p>
+    <p class="ref">${id}</p>
+    ${order ? `
+      <div class="success-summary">
+        <p class="eyebrow" style="margin-bottom:1.5rem">Summary</p>
+        <ul>
+          ${order.items.map(it => `<li><span class="font-serif">${it.name} <span class="text-muted">Â· ${it.size} Ã— ${it.qty}</span></span><span class="tabular">${window.formatPrice(it.price*it.qty)}</span></li>`).join("")}
+        </ul>
+        <div class="total-row"><span>Total</span><span>${window.formatPrice(order.total)}</span></div>
+      </div>` : ""}
+    <div style="margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem;justify-content:center;align-items:center">
+      <button id="dl" class="btn-luxe" style="display:inline-flex;gap:.75rem;align-items:center">${ICONS.download}<span>Download invoice</span></button>
+      <a href="./shop.html" class="btn-ghost"><span>Continue browsing</span></a>
+    </div>
+  `;
+
+  document.getElementById("dl").onclick = () => {
+    const lines = [
+      "Eaglecouver â€” INVOICE",
+      "Order: " + id,
+      "Date: " + new Date().toLocaleDateString(),
+      "",
+      "Items:",
+      ...((order?.items || []).map(i => `  ${i.name} â€” Size ${i.size} Ã— ${i.qty}   ${window.formatPrice(i.price*i.qty)}`)),
+      "",
+      "Total: " + window.formatPrice(order?.total ?? 0),
+      "",
+      "Thank you for choosing Eaglecouver."
+    ].join("\n");
+    const blob = new Blob([lines], { type:"text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `${id}-invoice.txt`; a.click();
+    URL.revokeObjectURL(url);
+  };
+</script>
+</body>
+</html>
+

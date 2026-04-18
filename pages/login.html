@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign In â€” Eaglecouver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
+    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
+</head>
+<body>
+<main>
+  <section class="container-luxe auth-grid">
+    <div class="auth-intro">
+      <p class="eyebrow">The Eaglecouver</p>
+      <h1>Welcome back.</h1>
+      <p>Access your account to follow your orders, manage your wishlist and receive private invitations from the eaglecouver.</p>
+    </div>
+    <div class="auth-form">
+      <p class="eyebrow" style="display:block">Account</p>
+      <h2 style="margin-top:.75rem">Sign in</h2>
+      <form id="login-form">
+        <div><label class="label-luxe">Email</label><input type="email" required class="input-luxe" /></div>
+        <div><label class="label-luxe">Password</label><input type="password" required class="input-luxe" /></div>
+        <div class="row">
+          <label><input type="checkbox" /> Remember me</label>
+          <a href="#" class="link-underline">Forgot password?</a>
+        </div>
+        <button class="btn-luxe btn-full"><span>Sign in</span></button>
+      </form>
+      <p class="below">New to the eaglecouver? <a href="./register.html" class="link-underline">Create an account</a></p>
+    </div>
+  </section>
+</main>
+<script src="../js/data.js"></script>
+<script src="../js/shop.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.mountLayout();
+  document.getElementById("login-form").onsubmit = (e) => {
+    e.preventDefault();
+    window.toast("Welcome back.");
+    setTimeout(() => window.location.href = "./dashboard.html", 600);
+  };
+</script>
+</body>
+</html>
+

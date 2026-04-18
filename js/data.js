@@ -1,0 +1,35 @@
+﻿// Product catalog
+window.PRODUCTS = [
+  { id:"auree-cashmere-coat", name:"Eaglecouver Cashmere Coat", category:"Women", price:2480,
+    sizes:["XS","S","M","L","XL"],
+    front:"assets/product-1-front.jpg", back:"assets/product-1-back.jpg",
+    description:"An effortless silhouette in pure ivory cashmere. Hand-finished in our Florentine Studio, the Eaglecouver coat is the quiet statement of a season — soft to the touch, structured in line.",
+    details:["100% Mongolian cashmere","Hand-stitched horn buttons","Lining in pure silk twill","Made in India"] },
+  { id:"noir-silk-gown", name:"Noir Silk Gown", category:"Women", price:3150,
+    sizes:["XS","S","M","L"],
+    front:"assets/product-2-front.jpg", back:"assets/product-2-back.jpg",
+    description:"A bias-cut floor-length gown in liquid black silk. Sculpted at the waist with an architectural drape — designed for the rare, considered evening.",
+    details:["100% silk satin","Bias-cut construction","Concealed back zip","Made in India"] },
+  { id:"monogram-leather-tote", name:"Eaglecouver Leather Tote", category:"Women", price:1980,
+    sizes:["One Size"],
+    front:"assets/product-3-front.jpg", back:"assets/product-3-back.jpg",
+    description:"Saddle-grade calfskin in deep cacao, crowned with brushed gold hardware. The Eaglecouver tote is built to outlast trend — a daily companion of considerable weight.",
+    details:["Full-grain calfskin","Brushed gold hardware","Suede-lined interior","Made in India"] },
+  { id:"Studio-wool-blazer", name:"Studio Wool Blazer", category:"Women", price:1890,
+    sizes:["46","48","50","52","54"],
+    front:"assets/product-4-front.jpg", back:"assets/product-4-back.jpg",
+    description:"A single-breasted silhouette in midnight virgin wool, cut close at the shoulder and softly tapered. The cornerstone of a considered wardrobe.",
+    details:["Virgin wool from Biella","Half-canvas construction","Bemberg lining","Made in India"] },
+  { id:"soie-blouse", name:"Soie Sleeveless Blouse", category:"Women", price:690,
+    sizes:["XS","S","M","L"],
+    front:"assets/product-5-front.jpg", back:"assets/product-5-back.jpg",
+    description:"An ivory silk crêpe blouse with a clean point collar — softness rendered with discipline. Designed to layer beneath tailoring or stand alone.",
+    details:["100% silk crêpe de chine","Mother-of-pearl buttons","French seams throughout","Made in Portugal"] },
+  { id:"trench-iconique", name:"Trench Iconique", category:"Women", price:2290,
+    sizes:["XS","S","M","L","XL"],
+    front:"assets/product-6-front.jpg", back:"assets/product-6-back.jpg",
+    description:"Our reinterpretation of the house trench — gabardine cotton with a refined waist, storm flap and tortoise-buckle belt. A timeless object, quietly evolved.",
+    details:["Cotton gabardine","Removable belt","Horn-effect buttons","Made in India"] }
+];
+
+window.getProduct = (id) => window.PRODUCTS.find(p => p.id === id);

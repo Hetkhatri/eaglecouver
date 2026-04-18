@@ -1,0 +1,193 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Checkout â€” Eaglecouver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
+    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
+</head>
+<body>
+<main>
+  <section class="container-luxe" style="padding:4rem 1.5rem">
+    <div class="checkout-head">
+      <p class="eyebrow">Checkout</p>
+      <h1 class="font-serif">Complete your order.</h1>
+    </div>
+    <ol class="stepper" id="stepper"></ol>
+    <div class="checkout-grid">
+      <form class="checkout-form" id="form"></form>
+      <aside class="summary" id="order-summary"></aside>
+    </div>
+  </section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/shop.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.mountLayout();
+
+  const STEPS = ["Shipping","Delivery","Payment"];
+  let step = 0, shippingMethod = "standard", payment = "card";
+
+  function shippingCost(){
+    const sub = window.Shop.subtotal();
+    return shippingMethod === "express" ? 45 : sub >= 500 ? 0 : 25;
+  }
+
+  function renderStepper(){
+    document.getElementById("stepper").innerHTML = STEPS.map((s,i) => `
+      <li class="step ${i<step?'done':''} ${i===step?'active':''}">
+        <span class="dot">${i<step ? ICONS.check : (i+1)}</span>
+        <span class="label eyebrow">${s}</span>
+        ${i<STEPS.length-1?'<span style="display:none;width:40px;height:1px;background:var(--border)" class="bar-md"></span>':''}
+      </li>
+    `).join("");
+  }
+
+  function renderSummary(){
+    const items = window.Shop.itemsDetailed();
+    const sub = window.Shop.subtotal();
+    const ship = shippingCost();
+    const total = sub + ship;
+    document.getElementById("order-summary").innerHTML = `
+      <p class="eyebrow">Your order</p>
+      <h2 class="font-serif" style="font-size:1.5rem;margin-top:.5rem;margin-bottom:1.5rem">${items.length} pieces</h2>
+      <ul class="mini-cart">
+        ${items.map(({item,product}) => `
+          <li>
+            <img src="../${product.front}" alt=""/>
+            <div class="info">
+              <p class="name">${product.name}</p>
+              <p class="meta">Size ${item.size} Â· Qty ${item.qty}</p>
+            </div>
+            <p class="tabular">${window.formatPrice(product.price * item.qty)}</p>
+          </li>
+        `).join("")}
+      </ul>
+      <dl style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(18,18,18,.2);display:flex;flex-direction:column;gap:.5rem;font-size:14px">
+        <div style="display:flex;justify-content:space-between"><dt>Subtotal</dt><dd class="tabular">${window.formatPrice(sub)}</dd></div>
+        <div style="display:flex;justify-content:space-between"><dt>Shipping</dt><dd class="tabular">${ship===0?'Complimentary':window.formatPrice(ship)}</dd></div>
+      </dl>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(18,18,18,.2);display:flex;justify-content:space-between">
+        <span>Total</span><span class="font-serif tabular" style="font-size:1.25rem">${window.formatPrice(total)}</span>
+      </div>
+    `;
+  }
+
+  function renderForm(){
+    let body = "";
+    if (step === 0) body = `
+      <div style="display:flex;flex-direction:column;gap:1.5rem" class="fade-in">
+        <h2>Shipping address</h2>
+        <div class="field-grid">
+          <div><label class="label-luxe">First name</label><input required class="input-luxe"/></div>
+          <div><label class="label-luxe">Last name</label><input required class="input-luxe"/></div>
+          <div class="full"><label class="label-luxe">Email</label><input type="email" required class="input-luxe"/></div>
+          <div class="full"><label class="label-luxe">Address</label><input required class="input-luxe"/></div>
+          <div><label class="label-luxe">City</label><input required class="input-luxe"/></div>
+          <div><label class="label-luxe">Postal code</label><input required class="input-luxe"/></div>
+          <div><label class="label-luxe">Country</label><input required value="India" class="input-luxe"/></div>
+          <div><label class="label-luxe">Phone</label><input type="tel" required class="input-luxe"/></div>
+        </div>
+      </div>`;
+
+    if (step === 1){
+      const sub = window.Shop.subtotal();
+      const opts = [
+        { id:"standard", title:"Standard delivery", note:"3â€“5 business days", price: sub>=500 ? "Complimentary" : "â‚¹2,500" },
+        { id:"express",  title:"Express delivery",  note:"1â€“2 business days", price: "â‚¹4,500" },
+        { id:"studio",  title:"Studio collection", note:"By appointment, Delhi Â· Bangalore Â· Bangalore", price:"Complimentary" }
+      ];
+      body = `
+        <div style="display:flex;flex-direction:column;gap:1.5rem" class="fade-in">
+          <h2>Delivery method</h2>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            ${opts.map(o => `
+              <label class="delivery-opt ${shippingMethod===o.id?'active':''}">
+                <div class="row">
+                  <div class="info">
+                    <input type="radio" name="ship" value="${o.id}" ${shippingMethod===o.id?'checked':''} />
+                    <div><p class="title">${o.title}</p><p class="note">${o.note}</p></div>
+                  </div>
+                  <span class="tabular" style="font-size:14px">${o.price}</span>
+                </div>
+              </label>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+
+    if (step === 2){
+      const methods = [
+        { id:"card", label:"Credit / Debit card" },
+        { id:"upi", label:"UPI" },
+        { id:"netbanking", label:"Net banking" }
+      ];
+      let extra = "";
+      if (payment==="card") extra = `
+        <div class="field-grid">
+          <div class="full"><label class="label-luxe">Cardholder name</label><input required class="input-luxe"/></div>
+          <div class="full"><label class="label-luxe">Card number</label><input required placeholder="0000 0000 0000 0000" class="input-luxe"/></div>
+          <div><label class="label-luxe">Expiry</label><input required placeholder="MM / YY" class="input-luxe"/></div>
+          <div><label class="label-luxe">CVV</label><input required placeholder="â€¢â€¢â€¢" class="input-luxe"/></div>
+        </div>`;
+      if (payment==="upi") extra = `<div><label class="label-luxe">UPI ID</label><input required placeholder="name@bank" class="input-luxe"/></div>`;
+      if (payment==="netbanking") extra = `<div><label class="label-luxe">Select bank</label><select required class="input-luxe"><option>Chase</option><option>HSBC</option><option>BNP Paribas</option><option>SociÃ©tÃ© GÃ©nÃ©rale</option></select></div>`;
+      body = `
+        <div style="display:flex;flex-direction:column;gap:2rem" class="fade-in">
+          <h2>Payment</h2>
+          <div class="pay-tabs">
+            ${methods.map(m => `<button type="button" data-pay="${m.id}" class="${payment===m.id?'active':''}">${m.label}</button>`).join("")}
+          </div>
+          ${extra}
+        </div>`;
+    }
+
+    document.getElementById("form").innerHTML = body + `
+      <div class="checkout-nav">
+        <button type="button" id="back-btn" class="back-link link-underline" ${step===0?'disabled':''}>â† Back</button>
+        <button type="submit" class="btn-luxe"><span>${step===STEPS.length-1?'Place order':'Continue'}</span></button>
+      </div>
+    `;
+
+    // Bind
+    document.getElementById("back-btn").onclick = () => { if (step>0){ step--; renderAll(); } };
+    document.querySelectorAll('[name="ship"]').forEach(r => r.onchange = () => { shippingMethod = r.value; renderAll(); });
+    document.querySelectorAll(".delivery-opt").forEach(l => l.onclick = (e) => {
+      const r = l.querySelector("input"); if (r){ r.checked = true; shippingMethod = r.value; renderAll(); }
+    });
+    document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => { payment = b.dataset.pay; renderAll(); });
+
+    document.getElementById("form").onsubmit = (e) => {
+      e.preventDefault();
+      if (step < STEPS.length-1){ step++; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+      // place order
+      const orderId = "AURE-" + Math.random().toString(36).slice(2,8).toUpperCase();
+      const items = window.Shop.itemsDetailed().map(({item,product}) => ({ name:product.name, size:item.size, qty:item.qty, price:product.price }));
+      const total = window.Shop.subtotal() + shippingCost();
+      sessionStorage.setItem("ma_last_order", JSON.stringify({ orderId, total, items }));
+      window.Shop.clearCart();
+      window.location.href = "./order-success.html?id=" + orderId;
+    };
+  }
+
+  function renderAll(){ renderStepper(); renderForm(); renderSummary(); }
+
+  if (window.Shop.itemsDetailed().length === 0){
+    document.querySelector("main").innerHTML = `<section class="container-luxe" style="padding:8rem 1.5rem;text-align:center"><h1 class="font-serif" style="font-size:3rem">Your bag is empty.</h1><a href="./shop.html" class="btn-luxe" style="margin-top:2rem"><span>Browse the collection</span></a></section>`;
+  } else {
+    renderAll();
+  }
+</script>
+</body>
+</html>
+
+

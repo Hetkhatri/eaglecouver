@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact â€” Eaglecouver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
+    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
+</head>
+<body>
+<main>
+  <section class="container-luxe contact-grid">
+    <div>
+      <p class="eyebrow">Client services</p>
+      <h1 class="font-serif">In conversation.</h1>
+      <p class="text-muted" style="margin-top:2rem;max-width:28rem;line-height:1.7">For private appointments, repairs, sourcing or general enquiries, our advisors are at your service Monday to Saturday.</p>
+      <div class="contact-blocks">
+        <div class="item"><p class="eyebrow">Studio â€” Mumbai</p><p>123 Luxury Avenue, Bandra West · 400050 Mumbai, India</p></div>
+        <div class="item"><p class="eyebrow">Boutique â€” Delhi</p><p>12 rue Saint-HonorÃ© Â· 75001 Delhi, India</p></div>
+        <div class="item"><p class="eyebrow">Registered Office</p><p>Eaglecouver Enterprises, 123 Luxury Avenue, Bandra West, Mumbai, Maharashtra 400050, India</p></div>
+        <div class="item"><p class="eyebrow">Direct</p><p>concierge@eaglecouver-aure.com</p><p class="font-serif" style="font-size:1.125rem">+91 98765 43210</p></div>
+      </div>
+    </div>
+    <form id="contact-form">
+      <h2 class="font-serif" style="font-size:1.875rem">Write to us</h2>
+      <div class="field-grid">
+        <div><label class="label-luxe">First name</label><input required class="input-luxe"/></div>
+        <div><label class="label-luxe">Last name</label><input required class="input-luxe"/></div>
+      </div>
+      <div><label class="label-luxe">Email</label><input type="email" required class="input-luxe"/></div>
+      <div><label class="label-luxe">Subject</label><input required class="input-luxe"/></div>
+      <div><label class="label-luxe">Message</label><textarea required rows="6" class="input-luxe"></textarea></div>
+      <button class="btn-luxe"><span>Send message</span></button>
+    </form>
+  </section>
+</main>
+<script src="../js/data.js"></script>
+<script src="../js/shop.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.mountLayout();
+  document.getElementById("contact-form").onsubmit = (e) => {
+    e.preventDefault();
+    window.toast("Message received.","We will respond within 24 hours.");
+    e.target.reset();
+  };
+</script>
+</body>
+</html>
+
+
+
+

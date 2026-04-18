@@ -1,0 +1,117 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shop — Eaglecouver</title>
+<meta name="description" content="Shop ready-to-wear, leather and accessories from Eaglecouver. Hand-finished pieces from our Mumbai studio." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
+    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
+</head>
+<body>
+<main>
+  <section class="container-luxe shop-head">
+    <p class="eyebrow" id="shop-eyebrow">The Collection</p>
+    <h1 class="font-serif" id="shop-title">Eaglecouver.</h1>
+    <p>A considered selection of ready-to-wear and accessories — hand-finished in our Indian studios.</p>
+  </section>
+
+  <section class="container-luxe pb-lg">
+    <div class="shop-grid">
+      <aside class="shop-filters">
+        <div class="filter-group">
+          <h4>Category</h4>
+          <ul class="filter-list" id="cat-list"></ul>
+        </div>
+        <div class="filter-group">
+          <h4>Size</h4>
+          <div class="size-grid" id="size-list"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Price</h4>
+          <ul class="filter-list" id="price-list"></ul>
+        </div>
+      </aside>
+      <div>
+        <div class="shop-results-head">
+          <p class="text-muted" style="font-size:12px"><span id="count">0</span> pieces</p>
+          <p class="eyebrow">Sort — Featured</p>
+        </div>
+        <div id="shop-grid" class="products-grid"></div>
+        <p class="empty-state hidden" id="empty">No pieces match these filters.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/shop.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.mountLayout();
+
+  const CATS = ["Women"];
+  const SIZES = ["XS","S","M","L","XL"];
+  const PRICE_RANGES = [
+    { label:"All", min:0, max:Infinity },
+    { label:"Under ₹1,00,000", min:0, max:1000 },
+    { label:"₹1,00,000 – ₹2,00,000", min:1000, max:2000 },
+    { label:"Above ₹2,00,000", min:2000, max:Infinity }
+  ];
+
+  let cat = "Women";
+  let size = "All";
+  let priceIdx = 0;
+
+  function syncHeader(){
+    document.getElementById("shop-eyebrow").textContent = cat === "All" ? "The Collection" : cat;
+    document.getElementById("shop-title").textContent = cat === "All" ? "Eaglecouver." : cat + ".";
+  }
+
+  function renderFilters(){
+    document.getElementById("cat-list").innerHTML = CATS.map(c =>
+      `<li><button data-cat="${c}" class="${c===cat?'active':''}">${c}</button></li>`
+    ).join("");
+    document.getElementById("size-list").innerHTML = ["All",...SIZES].map(s =>
+      `<button data-size="${s}" class="${s===size?'active':''}">${s}</button>`
+    ).join("");
+    document.getElementById("price-list").innerHTML = PRICE_RANGES.map((r,i) =>
+      `<li><button data-price="${i}" class="${i===priceIdx?'active':''}">${r.label}</button></li>`
+    ).join("");
+
+    document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
+      cat = b.dataset.cat;
+      const u = new URL(window.location);
+      if (cat==="All") u.searchParams.delete("category"); else u.searchParams.set("category", cat);
+      window.history.replaceState({},"",u);
+      syncHeader(); renderFilters(); renderGrid();
+    });
+    document.querySelectorAll("[data-size]").forEach(b => b.onclick = () => { size = b.dataset.size; renderFilters(); renderGrid(); });
+    document.querySelectorAll("[data-price]").forEach(b => b.onclick = () => { priceIdx = +b.dataset.price; renderFilters(); renderGrid(); });
+  }
+
+  function renderGrid(){
+    const r = PRICE_RANGES[priceIdx];
+    const filtered = window.PRODUCTS.filter(p =>
+      (cat==="All" || p.category===cat) &&
+      (size==="All" || p.sizes.includes(size)) &&
+      (p.price >= r.min && p.price <= r.max)
+    );
+    document.getElementById("count").textContent = filtered.length;
+    const grid = document.getElementById("shop-grid");
+    const empty = document.getElementById("empty");
+    if (filtered.length === 0){ grid.innerHTML=""; empty.classList.remove("hidden"); }
+    else { empty.classList.add("hidden"); grid.innerHTML = filtered.map(window.renderProductCard).join(""); window.bindProductCardWishlists(grid); }
+  }
+
+  syncHeader(); renderFilters(); renderGrid();
+</script>
+</body>
+</html>
+

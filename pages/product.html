@@ -1,0 +1,153 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Product — Eaglecouver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
+    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
+</head>
+<body>
+<main>
+  <section class="container-luxe" style="padding:2.5rem 1.5rem 5rem" id="product-section"></section>
+  <section class="container-luxe pb-lg" id="related-section"></section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/shop.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.mountLayout();
+
+  const id = window.qs("id");
+  const product = window.getProduct(id);
+  const section = document.getElementById("product-section");
+
+  if (!product){
+    section.innerHTML = `
+      <div class="center" style="padding:8rem 0">
+        <h1 class="font-serif" style="font-size:2.5rem">Piece not found</h1>
+        <a href="./shop.html" class="eyebrow link-underline" style="margin-top:1.5rem;display:inline-block">Return to shop</a>
+      </div>`;
+  } else {
+    const images = [product.front, product.back, product.front];
+    let activeImg = 0, size = product.sizes[0], qty = 1;
+
+    section.innerHTML = `
+      <div class="crumbs"><a href="../index.html" class="link-underline">Home</a> · <a href="./shop.html" class="link-underline">Shop</a> · <span>${product.category}</span></div>
+      <div class="product-grid">
+        <div>
+          <div class="zoom-frame aspect-4-5" id="main-frame" style="cursor:zoom-in">
+            <img id="main-img" src="../${images[0]}" alt="${product.name}" />
+          </div>
+          <div class="thumbs" id="thumbs">
+            ${images.map((src,i) => `<button data-i="${i}" class="${i===0?'active':''}"><img src="../${src}" alt="${product.name} ${i+1}"/></button>`).join("")}
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">${product.category}</p>
+          <h1>${product.name}</h1>
+          <p class="price tabular">${window.formatPrice(product.price)}</p>
+          <p class="desc">${product.description}</p>
+
+          <div class="size-block">
+            <div class="head"><p class="eyebrow">Size</p><button class="guide">Size guide</button></div>
+            <div class="grid" id="sizes">
+              ${product.sizes.map((s,i) => `<button data-s="${s}" class="${i===0?'active':''}">${s}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="qty-row">
+            <div class="qty">
+              <button id="qty-down" aria-label="Decrease">${ICONS.minus}</button>
+              <span id="qty-val">1</span>
+              <button id="qty-up" aria-label="Increase">${ICONS.plus}</button>
+            </div>
+            <button class="save-btn ${window.Shop.getWishlist().includes(product.id)?'on':''}" id="save-btn">${ICONS.heart} <span>${window.Shop.getWishlist().includes(product.id)?'Saved':'Save'}</span></button>
+          </div>
+
+          <div class="product-actions">
+            <button class="btn-luxe btn-full" id="add-btn"><span>Add to bag</span></button>
+            <button class="btn-ghost btn-full" id="buy-btn"><span>Buy now</span></button>
+          </div>
+
+          <div class="details-block">
+            <div class="panel">
+              <p class="eyebrow">Details & craft</p>
+              <ul>${product.details.map(d => `<li>— ${d}</li>`).join("")}</ul>
+            </div>
+            <div class="svc-row">
+              <div class="svc-item">${ICONS.truck}<div><p>Complimentary delivery</p><p>3–5 business days, worldwide.</p></div></div>
+              <div class="svc-item">${ICONS.rotate}<div><p>30-day returns</p><p>Free pickup, no questions.</p></div></div>
+              <div class="svc-item">${ICONS.shield}<div><p>Lifetime care</p><p>Repair & restoration.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Image thumbnails
+    document.querySelectorAll("#thumbs button").forEach(btn => btn.onclick = () => {
+      activeImg = +btn.dataset.i;
+      document.getElementById("main-img").src = images[activeImg];
+      document.querySelectorAll("#thumbs button").forEach(b => b.classList.toggle("active", +b.dataset.i === activeImg));
+    });
+
+    // Zoom on main image
+    const frame = document.getElementById("main-frame");
+    const img = document.getElementById("main-img");
+    frame.addEventListener("mousemove", e => {
+      const r = frame.getBoundingClientRect();
+      const x = ((e.clientX - r.left)/r.width)*100, y = ((e.clientY - r.top)/r.height)*100;
+      img.style.transform = `scale(1.6)`; img.style.transformOrigin = `${x}% ${y}%`; img.style.transition = "transform .2s ease-out";
+    });
+    frame.addEventListener("mouseleave", () => { img.style.transform = ""; img.style.transformOrigin = ""; });
+
+    // Sizes
+    document.querySelectorAll("#sizes button").forEach(b => b.onclick = () => {
+      size = b.dataset.s;
+      document.querySelectorAll("#sizes button").forEach(x => x.classList.toggle("active", x.dataset.s === size));
+    });
+
+    // Quantity
+    document.getElementById("qty-down").onclick = () => { qty = Math.max(1, qty-1); document.getElementById("qty-val").textContent = qty; };
+    document.getElementById("qty-up").onclick = () => { qty++; document.getElementById("qty-val").textContent = qty; };
+
+    // Wishlist
+    document.getElementById("save-btn").onclick = () => {
+      window.Shop.toggleWishlist(product.id);
+      const on = window.Shop.getWishlist().includes(product.id);
+      const b = document.getElementById("save-btn");
+      b.classList.toggle("on", on);
+      b.querySelector("span").textContent = on ? "Saved" : "Save";
+    };
+
+    function add(){
+      window.Shop.addToCart(product.id, size, qty);
+      window.toast("Added to your bag", `${product.name} · Size ${size}`);
+    }
+    document.getElementById("add-btn").onclick = add;
+    document.getElementById("buy-btn").onclick = () => { add(); window.location.href = "./checkout.html"; };
+
+    // Related
+    const related = window.PRODUCTS.filter(p => p.id !== product.id).slice(0,4);
+    const rel = document.getElementById("related-section");
+    rel.innerHTML = `
+      <div class="flex-between">
+        <h2 class="font-serif" style="font-size:clamp(1.875rem,4vw,2.5rem)">You may also consider</h2>
+        <a href="./shop.html" class="eyebrow link-underline">Shop all</a>
+      </div>
+      <div class="grid cards-4" id="rel-grid">${related.map(window.renderProductCard).join("")}</div>
+    `;
+    window.bindProductCardWishlists(document.getElementById("rel-grid"));
+  }
+</script>
+</body>
+</html>
+

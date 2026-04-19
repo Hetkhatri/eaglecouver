@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Shop — Eaglecouver</title>
-<meta name="description" content="Shop ready-to-wear, leather and accessories from Eaglecouver. Hand-finished pieces from our Mumbai studio." />
+<title>Shop  eagle clavour</title>
+<meta name="description" content="Shop ready-to-wear, leather and accessories from eagle clavour. Hand-finished pieces from our Mumbai studio." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../css/styles.css" />
-<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
-    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+<meta property="og:title" content="eagle clavour - The art of quiet presence" />
+    <meta property="og:description" content="eagle clavour - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
     <meta property="og:type" content="website" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
 </head>
@@ -18,8 +18,8 @@
 <main>
   <section class="container-luxe shop-head">
     <p class="eyebrow" id="shop-eyebrow">The Collection</p>
-    <h1 class="font-serif" id="shop-title">Eaglecouver.</h1>
-    <p>A considered selection of ready-to-wear and accessories — hand-finished in our Indian studios.</p>
+    <h1 class="font-serif" id="shop-title">eagle clavour.</h1>
+    <p>A considered selection of ready-to-wear and accessories  hand-finished in our Indian studios.</p>
   </section>
 
   <section class="container-luxe pb-lg">
@@ -41,7 +41,7 @@
       <div>
         <div class="shop-results-head">
           <p class="text-muted" style="font-size:12px"><span id="count">0</span> pieces</p>
-          <p class="eyebrow">Sort — Featured</p>
+          <p class="eyebrow">Sort  Featured</p>
         </div>
         <div id="shop-grid" class="products-grid"></div>
         <p class="empty-state hidden" id="empty">No pieces match these filters.</p>
@@ -60,9 +60,9 @@
   const SIZES = ["XS","S","M","L","XL"];
   const PRICE_RANGES = [
     { label:"All", min:0, max:Infinity },
-    { label:"Under ₹1,00,000", min:0, max:1000 },
-    { label:"₹1,00,000 – ₹2,00,000", min:1000, max:2000 },
-    { label:"Above ₹2,00,000", min:2000, max:Infinity }
+    { label:"Under ?1,00,000", min:0, max:1000 },
+    { label:"?1,00,000 – ?2,00,000", min:1000, max:2000 },
+    { label:"Above ?2,00,000", min:2000, max:Infinity }
   ];
 
   let cat = "Women";
@@ -71,7 +71,7 @@
 
   function syncHeader(){
     document.getElementById("shop-eyebrow").textContent = cat === "All" ? "The Collection" : cat;
-    document.getElementById("shop-title").textContent = cat === "All" ? "Eaglecouver." : cat + ".";
+    document.getElementById("shop-title").textContent = cat === "All" ? "eagle clavour." : cat + ".";
   }
 
   function renderFilters(){
@@ -114,4 +114,6 @@
 </script>
 </body>
 </html>
+
+
 

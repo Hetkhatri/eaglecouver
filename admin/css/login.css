@@ -1,6 +1,6 @@
-/* =========================================================
-   Eaglecouver — Luxury Admin Login
-   Vanilla CSS · Design tokens via CSS custom properties
+﻿/* =========================================================
+   eagle clavour â€” Luxury Admin Login
+   Vanilla CSS Â· Design tokens via CSS custom properties
    ========================================================= */
 
 :root {
@@ -447,3 +447,5 @@ body {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+

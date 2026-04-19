@@ -1,4 +1,4 @@
-﻿// Eaglecouver Dashboard Logic
+﻿// eagle clavour Dashboard Logic
 
 function toggleSidebar() {
   document.querySelector('.sidebar').classList.toggle('active');
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
             displayColors: false,
             callbacks: {
               label: function(context) {
-                return '₹' + context.parsed.y.toLocaleString('en-IN');
+                return '?' + context.parsed.y.toLocaleString('en-IN');
               }
             }
           }
@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ticks: {
               font: { family: 'Inter', size: 12 },
               color: '#666',
-              callback: function(value) { return '₹' + (value / 1000) + 'k'; }
+              callback: function(value) { return '?' + (value / 1000) + 'k'; }
             }
           }
         }
@@ -223,3 +223,5 @@ window.addEventListener('click', (e) => {
     });
   }
 });
+
+

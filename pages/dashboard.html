@@ -1,108 +1,197 @@
 ﻿<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Account — Eaglecouver</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/styles.css" />
-<meta property="og:title" content="Eaglecouver - The art of quiet presence" />
-    <meta property="og:description" content="Eaglecouver - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Account eagle clavour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <meta
+      property="og:title"
+      content="eagle
+clavour - The art of quiet presence"
+    />
+    <meta
+      property="og:description"
+      content="eagle clavour - quiet luxury
+ready-to-wear and leather,
+hand-finished in our Indian studios
+since 1998."
+    />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
-</head>
-<body>
-<main>
-  <section class="container-luxe" style="padding:4rem 1.5rem">
-    <p class="eyebrow">Welcome</p>
-    <h1 class="font-serif" style="font-size:clamp(2.25rem,6vw,3.75rem);margin-top:.75rem">Madame Léa.</h1>
-
-    <div class="dash-grid">
-      <aside>
-        <ul class="dash-tabs" id="tabs">
-          <li><button data-tab="Profile" class="active">Profile</button></li>
-          <li><button data-tab="Orders">Orders</button></li>
-          <li><button data-tab="Wishlist">Wishlist</button></li>
-          <li><button data-tab="Addresses">Addresses</button></li>
-          <li class="signout"><a href="./login.html" class="link-underline">Sign out</a></li>
-        </ul>
-      </aside>
-      <div>
-        <div class="tab-panel active" data-panel="Profile">
-          <h2>Personal information</h2>
-          <div class="field-grid" style="margin-top:2rem;max-width:36rem">
-            <div><label class="label-luxe">First name</label><input value="Léa" class="input-luxe"/></div>
-            <div><label class="label-luxe">Last name</label><input value="Marchand" class="input-luxe"/></div>
-            <div class="full"><label class="label-luxe">Email</label><input value="lea@eaglecouver.com" class="input-luxe"/></div>
-            <div class="full"><label class="label-luxe">Phone</label><input value="+33 6 12 34 56 78" class="input-luxe"/></div>
-          </div>
-          <button class="btn-luxe" style="margin-top:2.5rem" onclick="window.toast('Saved.','Your details have been updated.')"><span>Save changes</span></button>
-        </div>
-
-        <div class="tab-panel" data-panel="Orders">
-          <h2>Order history</h2>
-          <table class="orders-table">
-            <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
-            <tbody>
-              <tr><td class="font-serif">AURE-7H2K9P</td><td>12 March 2026</td><td><span class="badge">Delivered</span></td><td class="tabular">₹2,48,000</td></tr>
-              <tr><td class="font-serif">AURE-3J9X1B</td><td>04 February 2026</td><td><span class="badge">In transit</span></td><td class="tabular">₹1,89,000</td></tr>
-              <tr><td class="font-serif">AURE-9P2L4M</td><td>21 December 2025</td><td><span class="badge">Delivered</span></td><td class="tabular">₹69,000</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="tab-panel" data-panel="Wishlist">
-          <h2>Wishlist</h2>
-          <div id="wishlist-content"></div>
-        </div>
-
-        <div class="tab-panel" data-panel="Addresses">
-          <h2>Saved addresses</h2>
-          <div class="address-grid">
-            <div class="address-card">
-              <p class="eyebrow">Default · Home</p>
-              <p class="name">Léa Marchand</p>
-              <p class="lines">12 rue Saint-Honoré<br/>75001 Delhi, India<br/>+33 6 12 34 56 78</p>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg
+xmlns='http://www.w3.org/2000/svg'
+viewBox='0 0 100 100'><text y='.9em'
+font-size='90'>E</text></svg>"
+    />
+  </head>
+  <body>
+    <main>
+      <section class="container-luxe" style="padding: 4rem 1.5rem">
+        <p class="eyebrow">Welcome</p>
+        <h1
+          class="font-serif"
+          style="font-size: clamp(2.25rem, 6vw, 3.75rem); margin-top: 0.75rem"
+        >
+          Madame Léa.
+        </h1>
+        <div class="dash-grid">
+          <aside>
+            <ul class="dash-tabs" id="tabs">
+              <li>
+                <button data-tab="Profile" class="active">Profile</button>
+              </li>
+              <li><button data-tab="Orders">Orders</button></li>
+              <li><button data-tab="Wishlist">Wishlist</button></li>
+              <li><button data-tab="Addresses">Addresses</button></li>
+              <li class="signout">
+                <a href="./login.html" class="link-underline">Sign out</a>
+              </li>
+            </ul>
+          </aside>
+          <div>
+            <div class="tab-panel active" data-panel="Profile">
+              <h2>Personal information</h2>
+              <div
+                class="field-grid"
+                style="margin-top: 2rem; max-width: 36rem"
+              >
+                <div>
+                  <label class="label-luxe">First name</label
+                  ><input value="Léa" class="input-luxe" />
+                </div>
+                <div>
+                  <label class="label-luxe">Last name</label
+                  ><input value="Marchand" class="input-luxe" />
+                </div>
+                <div class="full">
+                  <label class="label-luxe">Email</label
+                  ><input value="lea@eagle clavour.com" class="input-luxe" />
+                </div>
+                <div class="full">
+                  <label class="label-luxe">Phone</label
+                  ><input value="+33 6 12 34 56 78" class="input-luxe" />
+                </div>
+              </div>
+              <button
+                class="btn-luxe"
+                style="margin-top: 2.5rem"
+                onclick="window.toast('Saved.','Your
+details have been
+updated.')"
+              >
+                <span>Save changes</span>
+              </button>
             </div>
-            <button class="address-add">+ Add address</button>
+            <div class="tab-panel" data-panel="Orders">
+              <h2>Order history</h2>
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-serif">AURE-7H2K9P</td>
+                    <td>12 March 2026</td>
+                    <td><span class="badge">Delivered</span></td>
+                    <td class="tabular">?2,48,000</td>
+                  </tr>
+                  <tr>
+                    <td class="font-serif">AURE-3J9X1B</td>
+                    <td>04 February 2026</td>
+                    <td><span class="badge">In transit</span></td>
+                    <td class="tabular">?1,89,000</td>
+                  </tr>
+                  <tr>
+                    <td class="font-serif">AURE-9P2L4M</td>
+                    <td>21 December 2025</td>
+                    <td><span class="badge">Delivered</span></td>
+                    <td class="tabular">?69,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tab-panel" data-panel="Wishlist">
+              <h2>Wishlist</h2>
+              <div id="wishlist-content"></div>
+            </div>
+            <div class="tab-panel" data-panel="Addresses">
+              <h2>Saved addresses</h2>
+              <div class="address-grid">
+                <div class="address-card">
+                  <p class="eyebrow">Default · Home</p>
+                  <p class="name">Léa Marchand</p>
+                  <p class="lines">
+                    12 rue Saint-Honoré<br />75001 Delhi, India<br />+33 6 12 34
+                    56 78
+                  </p>
+                </div>
+                <button class="address-add">+ Add address</button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-</main>
-<script src="../js/data.js"></script>
-<script src="../js/shop.js"></script>
-<script src="../js/ui.js"></script>
-<script>
-  window.mountLayout();
-
-  function renderWishlist(){
-    const ids = window.Shop.getWishlist();
-    const items = window.PRODUCTS.filter(p => ids.includes(p.id));
-    const root = document.getElementById("wishlist-content");
-    if (items.length === 0){
-      root.innerHTML = `<p class="text-muted" style="margin-top:2rem">You haven't saved any pieces yet. Browse the <a href="./shop.html" class="link-underline" style="color:var(--foreground)">collection</a>.</p>`;
-      return;
-    }
-    root.innerHTML = `<div class="wishlist-grid">${items.map(p => `
-      <div class="wishlist-item">
-        <a href="./product.html?id=${p.id}" class="img"><img src="../${p.front}" alt="${p.name}"/></a>
-        <div class="row"><a href="./product.html?id=${p.id}" class="font-serif">${p.name}</a><span class="tabular">${window.formatPrice(p.price)}</span></div>
-        <button class="link-underline" data-rm="${p.id}" style="font-size:12px;margin-top:.5rem">Remove</button>
-      </div>`).join("")}</div>`;
-    root.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { window.Shop.toggleWishlist(b.dataset.rm); renderWishlist(); });
-  }
-  renderWishlist();
-
-  document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => {
-    const t = btn.dataset.tab;
-    document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b===btn));
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.dataset.panel===t));
-  });
-</script>
-</body>
+      </section>
+    </main>
+    <script src="../js/data.js"></script>
+    <script src="../js/shop.js"></script>
+    <script src="../js/ui.js"></script>
+    <script>
+       window.mountLayout();      function
+      renderWishlist(){      const ids =
+      window.Shop.getWishlist();      const
+      items = window.PRODUCTS.filter(p =>
+      ids.includes(p.id));      const root =
+      document.getElementById("wishlist-content");
+           if (items.length === 0){
+      root.innerHTML = `<p class="text-muted"
+      style="margin-top:2rem">You haven't
+      saved any pieces yet. Browse the <a
+      href="./shop.html"
+      class="link-underline"
+      style="color:var(--foreground)">collection</a>.</p>`;
+             return;      }
+      root.innerHTML = `<div
+      class="wishlist-grid">${items.map(p =>
+      `        <div class="wishlist-item">
+            <a
+      href="./product.html?id=${p.id}"
+      class="img"><img src="../${p.front}"
+      alt="${p.name}"/></a>          <div
+      class="row"><a
+      href="./product.html?id=${p.id}"
+      class="font-serif">${p.name}</a><span
+      class="tabular">${window.formatPrice(p.price)}</span></div>
+               <button class="link-underline"
+      data-rm="${p.id}"
+      style="font-size:12px;margin-top:.5rem">Remove</button>
+             </div>`).join("")}</div>`;
+      root.querySelectorAll("[data-rm]").forEach(b
+      => b.onclick = () => {
+      window.Shop.toggleWishlist(b.dataset.rm);
+      renderWishlist(); });    }
+      renderWishlist();
+      document.querySelectorAll("[data-tab]").forEach(btn
+      => btn.onclick = () => {      const t =
+      btn.dataset.tab;
+      document.querySelectorAll("[data-tab]").forEach(b
+      => b.classList.toggle("active",
+      b===btn));
+      document.querySelectorAll(".tab-panel").forEach(p
+      => p.classList.toggle("active",
+      p.dataset.panel===t));    });
+    </script>
+  </body>
 </html>
-

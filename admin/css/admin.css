@@ -1,4 +1,4 @@
-
+﻿
 :root {
   --cream: #F3E9DC;
   --white: #FFFFFF;
@@ -41,12 +41,12 @@ body {
   overflow-x: hidden;
 }
 
-/* ─── SCROLLBAR ─── */
+/* â”€â”€â”€ SCROLLBAR â”€â”€â”€ */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
 
-/* ─── SIDEBAR ─── */
+/* â”€â”€â”€ SIDEBAR â”€â”€â”€ */
 .sidebar {
   width: var(--sidebar-w);
   background: var(--black);
@@ -208,7 +208,7 @@ body {
   font-weight: 300;
 }
 
-/* ─── MAIN WRAPPER ─── */
+/* â”€â”€â”€ MAIN WRAPPER â”€â”€â”€ */
 .main-wrapper {
   margin-left: var(--sidebar-w);
   flex: 1;
@@ -220,7 +220,7 @@ body {
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* ─── TOPBAR ─── */
+/* â”€â”€â”€ TOPBAR â”€â”€â”€ */
 .topbar {
   height: var(--topbar-h);
   background: var(--white);
@@ -329,7 +329,7 @@ body {
 
 .profile-btn .profile-name { font-size: 13px; font-weight: 400; color: var(--black); }
 
-/* ─── PAGE CONTENT ─── */
+/* â”€â”€â”€ PAGE CONTENT â”€â”€â”€ */
 .page-content {
   padding: 32px;
   flex: 1;
@@ -339,7 +339,7 @@ body {
 
 .page-content.active { display: block; }
 
-/* ─── STAT CARDS ─── */
+/* â”€â”€â”€ STAT CARDS â”€â”€â”€ */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -428,7 +428,7 @@ body {
   color: var(--gold);
 }
 
-/* ─── DASHBOARD GRID ─── */
+/* â”€â”€â”€ DASHBOARD GRID â”€â”€â”€ */
 .dash-grid {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -436,7 +436,7 @@ body {
   margin-bottom: 24px;
 }
 
-/* ─── CARDS ─── */
+/* â”€â”€â”€ CARDS â”€â”€â”€ */
 .card {
   background: var(--white);
   border: 1px solid var(--gray-300);
@@ -483,7 +483,7 @@ body {
 
 .card-action:hover { color: var(--gold-dark); }
 
-/* ─── CHART ─── */
+/* â”€â”€â”€ CHART â”€â”€â”€ */
 .chart-wrap {
   height: 220px;
   display: flex;
@@ -535,7 +535,7 @@ body {
   font-weight: 300;
 }
 
-/* ─── RECENT ORDERS WIDGET ─── */
+/* â”€â”€â”€ RECENT ORDERS WIDGET â”€â”€â”€ */
 .order-item {
   display: flex;
   align-items: center;
@@ -565,7 +565,7 @@ body {
 .order-id { font-size: 11px; color: var(--gray-500); font-weight: 300; margin-top: 1px; }
 .order-amount { margin-left: auto; font-size: 13px; font-weight: 500; }
 
-/* ─── BADGE ─── */
+/* â”€â”€â”€ BADGE â”€â”€â”€ */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -592,7 +592,7 @@ body {
 .badge-gray { color: var(--gray-600); background: var(--gray-200); }
 .badge-blue { color: #1A5C8A; background: #E5F0FA; }
 
-/* ─── TABLE ─── */
+/* â”€â”€â”€ TABLE â”€â”€â”€ */
 .table-wrap {
   overflow-x: auto;
   margin: 0 -1px;
@@ -649,7 +649,7 @@ tbody tr:last-child td { border-bottom: none; }
 .product-name { font-size: 13px; font-weight: 400; }
 .product-sku { font-size: 11px; color: var(--gray-500); font-weight: 300; margin-top: 2px; }
 
-/* ─── BUTTONS ─── */
+/* â”€â”€â”€ BUTTONS â”€â”€â”€ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -708,7 +708,7 @@ tbody tr:last-child td { border-bottom: none; }
 .btn-sm { padding: 6px 14px; font-size: 11px; }
 .btn-icon { padding: 8px; gap: 0; }
 
-/* ─── PAGE HEADER ─── */
+/* â”€â”€â”€ PAGE HEADER â”€â”€â”€ */
 .page-header {
   display: flex;
   align-items: flex-end;
@@ -738,7 +738,7 @@ tbody tr:last-child td { border-bottom: none; }
   letter-spacing: 0.02em;
 }
 
-/* ─── TABLE TOOLBAR ─── */
+/* â”€â”€â”€ TABLE TOOLBAR â”€â”€â”€ */
 .table-toolbar {
   display: flex;
   align-items: center;
@@ -796,10 +796,10 @@ tbody tr:last-child td { border-bottom: none; }
 
 .select-mini:focus { border-color: var(--gold); }
 
-/* ─── ACTION BTNS IN TABLE ─── */
+/* â”€â”€â”€ ACTION BTNS IN TABLE â”€â”€â”€ */
 .table-actions { display: flex; align-items: center; gap: 4px; }
 
-/* ─── FORM ─── */
+/* â”€â”€â”€ FORM â”€â”€â”€ */
 .form-grid { display: grid; gap: 20px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
@@ -844,7 +844,7 @@ select.form-control {
   cursor: pointer;
 }
 
-/* ─── IMAGE UPLOAD ─── */
+/* â”€â”€â”€ IMAGE UPLOAD â”€â”€â”€ */
 .img-upload {
   border: 1.5px dashed var(--gray-300);
   border-radius: var(--radius);
@@ -860,7 +860,7 @@ select.form-control {
 .img-upload-text { font-size: 12.5px; color: var(--gray-500); font-weight: 300; }
 .img-upload-sub { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
 
-/* ─── SIZE SELECTOR ─── */
+/* â”€â”€â”€ SIZE SELECTOR â”€â”€â”€ */
 .size-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .size-chip {
@@ -878,7 +878,7 @@ select.form-control {
 .size-chip:hover { border-color: var(--gold); color: var(--gold); }
 .size-chip.selected { border-color: var(--black); background: var(--black); color: var(--white); }
 
-/* ─── MODAL ─── */
+/* â”€â”€â”€ MODAL â”€â”€â”€ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -949,7 +949,7 @@ select.form-control {
   gap: 10px;
 }
 
-/* ─── STOCK ALERT ─── */
+/* â”€â”€â”€ STOCK ALERT â”€â”€â”€ */
 .stock-list { display: flex; flex-direction: column; gap: 0; }
 
 .stock-item {
@@ -982,7 +982,7 @@ select.form-control {
 .stock-count.critical { color: var(--red); }
 .stock-count.low { color: #8A5800; }
 
-/* ─── PAYMENT CARD ─── */
+/* â”€â”€â”€ PAYMENT CARD â”€â”€â”€ */
 .payment-summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1006,7 +1006,7 @@ select.form-control {
 
 .pay-stat-label { font-size: 11px; color: var(--gray-500); margin-top: 3px; letter-spacing: 0.08em; }
 
-/* ─── COUPON ─── */
+/* â”€â”€â”€ COUPON â”€â”€â”€ */
 .coupon-card {
   background: linear-gradient(135deg, var(--black) 60%, #1a1a1a);
   border-radius: var(--radius);
@@ -1025,7 +1025,7 @@ select.form-control {
 .coupon-val { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--white); font-weight: 500; }
 .coupon-type { font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
 
-/* ─── USER DETAIL ─── */
+/* â”€â”€â”€ USER DETAIL â”€â”€â”€ */
 .user-profile-card {
   display: flex;
   align-items: center;
@@ -1050,7 +1050,7 @@ select.form-control {
 .udstat-val { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; }
 .udstat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-500); margin-top: 1px; }
 
-/* ─── SETTINGS ─── */
+/* â”€â”€â”€ SETTINGS â”€â”€â”€ */
 .settings-section {
   background: var(--white);
   border: 1px solid var(--gray-300);
@@ -1071,14 +1071,14 @@ select.form-control {
 
 .settings-body { padding: 24px; }
 
-/* ─── DIVIDER ─── */
+/* â”€â”€â”€ DIVIDER â”€â”€â”€ */
 .divider {
   height: 1px;
   background: var(--gray-200);
   margin: 20px 0;
 }
 
-/* ─── TOAST ─── */
+/* â”€â”€â”€ TOAST â”€â”€â”€ */
 .toast-container {
   position: fixed;
   bottom: 24px; right: 24px;
@@ -1102,7 +1102,7 @@ select.form-control {
 
 @keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
 
-/* ─── MOBILE TOGGLE ─── */
+/* â”€â”€â”€ MOBILE TOGGLE â”€â”€â”€ */
 .menu-toggle {
   display: none;
   flex-direction: column; gap: 5px;
@@ -1122,7 +1122,7 @@ select.form-control {
   z-index: 99;
 }
 
-/* ─── RESPONSIVE ─── */
+/* â”€â”€â”€ RESPONSIVE â”€â”€â”€ */
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .dash-grid { grid-template-columns: 1fr; }
@@ -1152,7 +1152,7 @@ select.form-control {
   .stats-grid { grid-template-columns: 1fr; }
 }
 
-/* ─── EMPTY STATE ─── */
+/* â”€â”€â”€ EMPTY STATE â”€â”€â”€ */
 .empty-state {
   text-align: center;
   padding: 60px 20px;
@@ -1161,7 +1161,7 @@ select.form-control {
 .empty-icon { font-size: 40px; opacity: 0.2; margin-bottom: 12px; }
 .empty-text { font-size: 14px; color: var(--gray-500); font-weight: 300; }
 
-/* ─── IMAGE SLOTS ─── */
+/* â”€â”€â”€ IMAGE SLOTS â”€â”€â”€ */
 .img-slot {
   border: 1.5px dashed var(--gray-300);
   border-radius: var(--radius);
@@ -1244,7 +1244,7 @@ select.form-control {
 
 .img-slot-wide .img-slot-preview { object-fit: cover; }
 
-/* ─── STATUS UPDATE PANEL ─── */
+/* â”€â”€â”€ STATUS UPDATE PANEL â”€â”€â”€ */
 .status-update-panel {
   background: var(--gray-100);
   border: 1px solid var(--gray-200);
@@ -1368,7 +1368,7 @@ select.form-control {
   flex-shrink: 0;
 }
 
-/* ─── PROGRESS ─── */
+/* â”€â”€â”€ PROGRESS â”€â”€â”€ */
 .progress-bar {
   height: 4px;
   background: var(--gray-200);
@@ -1384,7 +1384,7 @@ select.form-control {
   transition: width 1s cubic-bezier(.34,1.56,.64,1);
 }
 
-/* ─── ORDER TIMELINE ─── */
+/* â”€â”€â”€ ORDER TIMELINE â”€â”€â”€ */
 .timeline { display: flex; flex-direction: column; gap: 0; padding: 20px 0; }
 
 .timeline-item {
@@ -1423,7 +1423,7 @@ select.form-control {
 .timeline-time { font-size: 11px; color: var(--gray-500); font-weight: 300; margin-top: 3px; }
 
 
-  /* ─── DROPDOWNS ─── */
+  /* â”€â”€â”€ DROPDOWNS â”€â”€â”€ */
   .dropdown-wrap {
     position: relative;
   }
@@ -1487,5 +1487,7 @@ select.form-control {
   .notif-content { flex: 1; }
   .notif-title { font-size: 13px; color: var(--black); font-weight: 500; margin-bottom: 4px; }
   .notif-time { font-size: 11px; color: var(--gray-600); }
+
+
 
 

@@ -1,4 +1,4 @@
-// Shop store: cart + wishlist persisted in localStorage
+﻿// Shop store: cart + wishlist persisted in localStorage
 (function () {
   const CART_KEY = "ma_cart",
     WISH_KEY = "ma_wish";
@@ -84,3 +84,5 @@
       maximumFractionDigits: 0,
     }).format(n);
 })();
+
+

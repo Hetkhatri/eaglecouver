@@ -1,4 +1,4 @@
-﻿/* Eaglecouver — Login interactions */
+﻿/* eagle clavour  Login interactions */
 
 (function () {
   const form = document.getElementById("loginForm");
@@ -63,7 +63,7 @@
       return;
     }
 
-    // Simulated request — frontend demo redirect
+    // Simulated request  frontend demo redirect
     submitBtn.disabled = true;
     btnLabel.textContent = "Signing in…";
 
@@ -73,3 +73,5 @@
     }, 900);
   });
 })();
+
+

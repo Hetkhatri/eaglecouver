@@ -1,4 +1,4 @@
-// Shared UI: layout (header/footer), toasts, navbar interactions, query helpers
+ï»¿// Shared UI: layout (header/footer), toasts, navbar interactions, query helpers
 (function () {
   // Detect if we're in a page file or root
   const isInPages = window.location.pathname.includes("/pages/");
@@ -8,7 +8,7 @@
   const NAV = [
     { href: pagePrefix + "shop.html?category=Women", label: "Women" },
     { href: rootPrefix + "index.html", label: "Home" },
-    { href: pagePrefix + "about.html", label: "Eaglecouver" },
+    { href: pagePrefix + "about.html", label: "eagle clavour" },
   ];
 
   const ICONS = {
@@ -41,12 +41,6 @@
   window.ICONS = ICONS;
 
   function header() {
-    const marqueeRow = `<div class="marquee-row">
-      <span>Complimentary global shipping over $500</span><span>?</span>
-      <span>Studio appointments — Mumbai · Delhi · Bangalore</span><span>?</span>
-      <span>Eaglecouver Eaglecouver — Spring/Summer 2026</span><span>?</span>
-      <span>Hand-finished in India since 1998</span><span>?</span>
-    </div>`;
     const navLinks = NAV.map(
       (n) => `<a href="${n.href}" class="link-underline">${n.label}</a>`,
     ).join("");
@@ -54,14 +48,11 @@
       (n) => `<a href="${n.href}">${n.label}</a>`,
     ).join("");
     return `
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">${marqueeRow}${marqueeRow}</div>
-      </div>
       <header class="header" id="site-header">
         <div class="container-luxe header-inner">
           <button class="menu-btn" id="menu-open" aria-label="Open menu">${ICONS.menu}</button>
           <nav class="nav-main">${navLinks}</nav>
-          <a href="${rootPrefix + "index.html"}" class="brand">Eaglecouver</a>
+          <a href="${rootPrefix + "index.html"}" class="brand"><b>EAGLE CLAVOUR</b></a>
           <div class="nav-icons">
             <button id="search-open" aria-label="Search">${ICONS.search}</button>
             <a href="${pagePrefix + "login.html"}" aria-label="Account" class="icon-only-sm">${ICONS.user}</a>
@@ -72,7 +63,7 @@
       </header>
       <div class="drawer hidden" id="mobile-drawer" role="dialog" aria-modal="true">
         <div class="container-luxe drawer-head">
-          <span class="brand" style="position:static;transform:none">Eaglecouver</span>
+          <span class="brand" style="position:static;transform:none">eagle clavour</span>
           <button id="menu-close" aria-label="Close menu">${ICONS.close}</button>
         </div>
         <nav class="container-luxe drawer-nav">
@@ -87,7 +78,7 @@
         <div class="container-luxe">
           <div class="search-row">
             ${ICONS.search}
-            <input id="search-input" autofocus placeholder="Search the Eaglecouver…" />
+            <input id="search-input" autofocus placeholder="Search the eagle clavourÃ¯Â¿Â½" />
             <button id="search-close" aria-label="Close search">${ICONS.close}</button>
           </div>
           <p class="eyebrow" style="margin-top:2rem">Suggestions</p>
@@ -102,7 +93,7 @@
   function footer() {
     const cols = [
       {
-        title: "Eaglecouver",
+        title: "eagle clavour",
         links: [
           [pagePrefix + "about.html", "About"],
           [pagePrefix + "contact.html", "Contact"],
@@ -125,17 +116,17 @@
         ],
       },
     ];
-        return `
+    return `
       <footer class="footer">
         <div class="container-luxe footer-top">
           <div>
             <p class="eyebrow">The Letter</p>
-            <h3>Receive the Eaglecouver's quiet correspondence.</h3>
+            <h3>Receive the Eagle Clavour's quiet correspondence.</h3>
             <form class="footer-form" style="display:flex; gap:0.5rem; margin-top:1.5rem" onsubmit="event.preventDefault();window.toast('Subscribed.','You are now part of the VIP letter for early access.')">
               <input type="email" required placeholder="Your email address" class="input-luxe" style="flex:1; border:none; border-bottom:1px solid #000; background:transparent; padding:0.5rem 0;" />
               <button type="submit" class="btn-luxe" style="padding:0.5rem 1.5rem;"><span>Join</span></button>
             </form>
-            <p class="legal-note" style="margin-top:1rem; font-size:0.875rem; color:#666;">Join the Eaglecouver Society for private viewing access. By subscribing you agree to receive communications and accept our privacy policy.</p>
+            <p class="legal-note" style="margin-top:1rem; font-size:0.875rem; color:#666;">Join the Eagle Clavour's premium side for private  access. By subscribing you agree to receive communications and accept our privacy policy.</p>
           </div>
           <div class="footer-cols">
             ${cols
@@ -152,17 +143,11 @@
         </div>
         <div class="footer-bottom">
           <div class="container-luxe row">
-            <p>© <span id="copy-year"></span> Eaglecouver. All rights reserved.</p>
-            <p style="letter-spacing:.2em;text-transform:uppercase">Crafted in India · Worn worldwide</p>
+            <p>Ã¯Â¿Â½ <span id="copy-year"></span> eagle clavour. All rights reserved.</p>
+            <p style="letter-spacing:.2em;text-transform:uppercase">Crafted in India Ã¯Â¿Â½ Worn worldwide</p>
           </div>
         </div>
       </footer>
-      <!-- Floating WhatsApp Concierge Button -->
-      <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" style="position:fixed; bottom:2rem; right:2rem; z-index:9999; background:#25D366; color:white; width:3.5rem; height:3.5rem; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.15); transition:transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" aria-label="Chat with Concierge">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.405-.881-.733-1.476-1.639-1.649-1.937-.173-.298-.019-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-        </svg>
-      </a>
     `;
   }
 
@@ -277,6 +262,3 @@
   // Query helpers
   window.qs = (k) => new URLSearchParams(window.location.search).get(k);
 })();
-
-
-

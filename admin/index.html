@@ -319,66 +319,158 @@
           <input type="text" placeholder="Search anything?" />
         </div>
         <div class="topbar-actions">
-                      <div class="icon-btn dropdown-wrap" onclick="toggleDropdown(this, event)">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M8 1a5 5 0 015 5v3l1.5 2H1.5L3 9V6a5 5 0 015-5z" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M6.5 13.5a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              <span class="notif-dot"></span>
-              
-              <div class="dropdown-menu notif-menu">
-                <div class="dropdown-header">Recent Notifications (3)</div>
-                <div class="notif-item">
-                  <div class="notif-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                  </div>
-                  <div class="notif-content">
-                    <div class="notif-title">New order <b>#8822</b> placed</div>
-                    <div class="notif-time">2 minutes ago</div>
-                  </div>
+          <div
+            class="icon-btn dropdown-wrap"
+            onclick="toggleDropdown(this, event)"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M8 1a5 5 0 015 5v3l1.5 2H1.5L3 9V6a5 5 0 015-5z"
+                stroke="currentColor"
+                stroke-width="1.4"
+              />
+              <path
+                d="M6.5 13.5a1.5 1.5 0 003 0"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="notif-dot"></span>
+
+            <div class="dropdown-menu notif-menu">
+              <div class="dropdown-header">Recent Notifications (3)</div>
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    ></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
                 </div>
-                <div class="notif-item">
-                  <div class="notif-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d9534f" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                  </div>
-                  <div class="notif-content">
-                    <div class="notif-title">Low stock: Velvet Blazer</div>
-                    <div class="notif-time">1 hour ago</div>
-                  </div>
-                </div>
-                <div class="notif-item">
-                  <div class="notif-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                  </div>
-                  <div class="notif-content">
-                    <div class="notif-title">New user registration</div>
-                    <div class="notif-time">2 hours ago</div>
-                  </div>
+                <div class="notif-content">
+                  <div class="notif-title">New order <b>#8822</b> placed</div>
+                  <div class="notif-time">2 minutes ago</div>
                 </div>
               </div>
-            </div>
-                                  <div class="profile-btn dropdown-wrap" onclick="toggleDropdown(this, event)">
-              <div class="avatar">A</div>
-              <span class="profile-name">Alexandre</span>
-              <svg width="10" height="10" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1l4 4 4-4" stroke="#999" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              
-              <div class="dropdown-menu">
-                <div class="dropdown-item" onclick="openModal('editProfileModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Edit Profile</div>
-                <div class="dropdown-item" onclick="showPage('settings', null)">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                  Preferences
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#d9534f"
+                    stroke-width="2"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    ></polygon>
+                  </svg>
                 </div>
-                <div class="dropdown-divider"></div>
-                <a href="login.html" class="dropdown-item" style="color: #d9534f">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                  Logout
-                </a>
+                <div class="notif-content">
+                  <div class="notif-title">Low stock: Velvet Blazer</div>
+                  <div class="notif-time">1 hour ago</div>
+                </div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-icon">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="notif-content">
+                  <div class="notif-title">New user registration</div>
+                  <div class="notif-time">2 hours ago</div>
+                </div>
               </div>
             </div>
           </div>
-        </header>
+          <div
+            class="profile-btn dropdown-wrap"
+            onclick="toggleDropdown(this, event)"
+          >
+            <div class="avatar">A</div>
+            <span class="profile-name">Alexandre</span>
+            <svg width="10" height="10" viewBox="0 0 10 6" fill="none">
+              <path
+                d="M1 1l4 4 4-4"
+                stroke="#999"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <div class="dropdown-menu">
+              <div
+                class="dropdown-item"
+                onclick="openModal('editProfileModal')"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle></svg
+                >Edit Profile
+              </div>
+              <div class="dropdown-item" onclick="showPage('settings', null)">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                  ></path>
+                </svg>
+                Preferences
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="login.html" class="dropdown-item" style="color: #d9534f">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
 
       <!-- ???????????????????????????????????????????????? DASHBOARD PAGE ???????????????????????????????????????????????? -->
       <main class="page-content active" id="page-dashboard">
@@ -2858,21 +2950,58 @@ eagle clavour Enterprises, 123 Luxury Avenue, Bandra West, Mumbai 400050</textar
       </div>
     </div>
 
-        <!-- Edit Profile Modal -->
+    <!-- Edit Profile Modal -->
     <div class="modal-backdrop" id="editProfileModal">
-      <div class="modal" style="max-width: 480px;">
+      <div class="modal" style="max-width: 480px">
         <div class="modal-header">
           <div class="modal-title">Edit Profile</div>
           <button class="modal-close" onclick="closeModal('editProfileModal')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
               <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
             </svg>
           </button>
         </div>
         <div class="modal-body">
-          <div class="form-group" style="text-align: center; margin-bottom: 24px;">
-            <div class="avatar" style="width: 80px; height: 80px; font-size: 32px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; margin: 0 auto 16px;">A</div>
-            <button class="btn btn-secondary" onclick="showToast('Avatar upload opened')">Change Avatar</button>
+          <div
+            class="form-group"
+            style="text-align: center; margin-bottom: 24px"
+          >
+            <div
+              class="avatar"
+              style="
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+                background: linear-gradient(
+                  135deg,
+                  var(--gold),
+                  var(--gold-dark)
+                );
+                color: var(--black);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: &quot;Cormorant Garamond&quot;, serif;
+                font-weight: 600;
+                margin: 0 auto 16px;
+              "
+            >
+              A
+            </div>
+            <button
+              class="btn btn-secondary"
+              onclick="showToast('Avatar upload opened')"
+            >
+              Change Avatar
+            </button>
           </div>
           <div class="form-grid">
             <div class="form-group">
@@ -2886,16 +3015,37 @@ eagle clavour Enterprises, 123 Luxury Avenue, Bandra West, Mumbai 400050</textar
           </div>
           <div class="form-group">
             <label class="form-label">Email Address</label>
-            <input type="email" class="form-control" value="alexandre@eagle clavour.com" />
+            <input
+              type="email"
+              class="form-control"
+              value="alexandre@eagle clavour.com"
+            />
           </div>
-          <div class="form-group" style="margin-bottom: 0;">
+          <div class="form-group" style="margin-bottom: 0">
             <label class="form-label">New Password</label>
-            <input type="password" class="form-control" placeholder="Leave blank to keep current" />
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Leave blank to keep current"
+            />
           </div>
         </div>
-        <div class="modal-footer" style="margin-top: 10px;">
-          <button class="btn btn-secondary" onclick="closeModal('editProfileModal')">Cancel</button>
-          <button class="btn btn-primary" onclick="showToast('Profile settings updated'); closeModal('editProfileModal')">Save Changes</button>
+        <div class="modal-footer" style="margin-top: 10px">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('editProfileModal')"
+          >
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              showToast('Profile settings updated');
+              closeModal('editProfileModal');
+            "
+          >
+            Save Changes
+          </button>
         </div>
       </div>
     </div>
@@ -2903,20 +3053,20 @@ eagle clavour Enterprises, 123 Luxury Avenue, Bandra West, Mumbai 400050</textar
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
+    <script src="../js/data.js"></script>
+    <script src="../js/ui.js"></script>
+    <script>
+      // Validate Admin Session before rendering Admin Dashboard
+      if (!window.Session || !window.Session.logged_in) {
+        window.location.replace("../pages/login.html");
+      } else if (
+        window.Session.role !== "admin" &&
+        window.Session.role !== "super_admin"
+      ) {
+        window.location.replace("../pages/dashboard.html"); // Customers shouldn't be here
+      }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/admin.js"></script>
   </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,56 +1,140 @@
 ﻿<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Create Account â€” eagle clavour</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/styles.css" />
-<meta property="og:title" content="eagle clavour - The art of quiet presence" />
-    <meta property="og:description" content="eagle clavour - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Create Account â€” eagle clavour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <meta
+      property="og:title"
+      content="eagle clavour - The art of quiet presence"
+    />
+    <meta
+      property="og:description"
+      content="eagle clavour - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998."
+    />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
-</head>
-<body>
-<main>
-  <section class="container-luxe auth-grid">
-    <div class="auth-intro">
-      <p class="eyebrow">Join the eagle clavour</p>
-      <h1>A wardrobe of intention.</h1>
-      <p>Create your account to enjoy private previews, personal styling and lifetime care for every piece you own.</p>
-    </div>
-    <div class="auth-form">
-      <p class="eyebrow">Account</p>
-      <h2 style="margin-top:.75rem">Create account</h2>
-      <form id="reg-form">
-        <div class="field-grid">
-          <div><label class="label-luxe">First name</label><input required class="input-luxe"/></div>
-          <div><label class="label-luxe">Last name</label><input required class="input-luxe"/></div>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>"
+    />
+  </head>
+  <body>
+    <main>
+      <section class="container-luxe auth-grid">
+        <div class="auth-intro">
+          <p class="eyebrow">Join the eagle clavour</p>
+          <h1>A wardrobe of intention.</h1>
+          <p>
+            Create your account to enjoy private previews, personal styling and
+            lifetime care for every piece you own.
+          </p>
         </div>
-        <div><label class="label-luxe">Email</label><input type="email" required class="input-luxe"/></div>
-        <div><label class="label-luxe">Password</label><input type="password" required class="input-luxe"/></div>
-        <p style="font-size:12px;color:var(--muted-foreground)">By creating an account you agree to our <a href="./terms.html" class="link-underline">Terms</a> and <a href="./privacy.html" class="link-underline">Privacy Policy</a>.</p>
-        <button class="btn-luxe btn-full"><span>Create account</span></button>
-      </form>
-      <p class="below">Already with us? <a href="./login.html" class="link-underline">Sign in</a></p>
-    </div>
-  </section>
-</main>
-<script src="../js/data.js"></script>
-<script src="../js/shop.js"></script>
-<script src="../js/ui.js"></script>
-<script>
-  window.mountLayout();
-  document.getElementById("reg-form").onsubmit = (e) => {
-    e.preventDefault();
-    window.toast("Account created.");
-    setTimeout(() => window.location.href = "./dashboard.html", 600);
-  };
-</script>
-</body>
+        <div class="auth-form">
+          <p class="eyebrow">Account</p>
+          <h2 style="margin-top: 0.75rem">Create account</h2>
+          <form id="reg-form">
+            <div class="field-grid">
+              <div>
+                <label class="label-luxe">First name</label
+                ><input
+                  type="text"
+                  id="first_name"
+                  required
+                  class="input-luxe"
+                />
+              </div>
+              <div>
+                <label class="label-luxe">Last name</label
+                ><input
+                  type="text"
+                  id="last_name"
+                  required
+                  class="input-luxe"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="label-luxe">Email</label
+              ><input type="email" id="email" required class="input-luxe" />
+            </div>
+            <div>
+              <label class="label-luxe">Password</label
+              ><input
+                type="password"
+                id="password"
+                required
+                class="input-luxe"
+              />
+            </div>
+            <p style="font-size: 12px; color: var(--muted-foreground)">
+              By creating an account you agree to our
+              <a href="./terms.html" class="link-underline">Terms</a> and
+              <a href="./privacy.html" class="link-underline">Privacy Policy</a
+              >.
+            </p>
+            <button type="submit" class="btn-luxe btn-full">
+              <span>Create account</span>
+            </button>
+          </form>
+          <p class="below">
+            Already with us?
+            <a href="./login.html" class="link-underline">Sign in</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="../js/data.js"></script>
+    <script src="../js/shop.js"></script>
+    <script src="../js/ui.js"></script>
+    <script>
+      window.mountLayout(); // Prevent logged-in users from seeing the register page
+      if (window.Session && window.Session.logged_in) {
+        if (
+          window.Session.role === "admin" ||
+          window.Session.role === "super_admin"
+        ) {
+          window.location.replace("../admin/index.html");
+        } else {
+          window.location.replace("./dashboard.html");
+        }
+      }
+      document.getElementById("reg-form").onsubmit = async (e) => {
+        e.preventDefault();
+
+        const body = {
+          first_name: document.getElementById("first_name").value,
+          last_name: document.getElementById("last_name").value,
+          email: document.getElementById("email").value,
+          password: document.getElementById("password").value,
+        };
+
+        try {
+          const response = await fetch("../api/register.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+
+          const data = await response.json();
+
+          if (data.status === "success") {
+            window.toast(data.message);
+            setTimeout(() => (window.location.href = "./dashboard.html"), 600);
+          } else {
+            window.toast("Error: " + data.message);
+          }
+        } catch (err) {
+          window.toast("Something went wrong. Please try again.");
+          console.error(err);
+        }
+      };
+    </script>
+  </body>
 </html>
-
-
-

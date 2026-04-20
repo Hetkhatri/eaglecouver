@@ -52,7 +52,9 @@ font-size='90'>E</text></svg>"
               <li><button data-tab="Wishlist">Wishlist</button></li>
               <li><button data-tab="Addresses">Addresses</button></li>
               <li class="signout">
-                <a href="./login.html" class="link-underline">Sign out</a>
+                <a href="./login.html" class="link-underline" id="auth-link"
+                  >Login</a
+                >
               </li>
             </ul>
           </aside>
@@ -83,9 +85,9 @@ font-size='90'>E</text></svg>"
               <button
                 class="btn-luxe"
                 style="margin-top: 2.5rem"
-                onclick="window.toast('Saved.','Your
-details have been
-updated.')"
+                onclick="
+                  window.toast('Saved.', 'Yourdetails have been updated.')
+                "
               >
                 <span>Save changes</span>
               </button>
@@ -149,23 +151,52 @@ updated.')"
     <script src="../js/shop.js"></script>
     <script src="../js/ui.js"></script>
     <script>
-       window.mountLayout();      function
-      renderWishlist(){      const ids =
-      window.Shop.getWishlist();      const
-      items = window.PRODUCTS.filter(p =>
-      ids.includes(p.id));      const root =
-      document.getElementById("wishlist-content");
-           if (items.length === 0){
-      root.innerHTML = `<p class="text-muted"
+      window.mountLayout();
+
+      // Validate Session before rendering
+      const signoutLink = document.getElementById("auth-link");
+      if (!window.Session || !window.Session.logged_in) {
+        if (signoutLink) {
+          signoutLink.textContent = "Login";
+          signoutLink.href = "./login.html";
+          signoutLink.removeAttribute("onclick");
+        }
+        window.location.replace("./login.html");
+      } else if (
+        window.Session.role === "admin" ||
+        window.Session.role === "super_admin"
+      ) {
+        window.location.replace("../admin/index.html");
+      } else {
+        if (signoutLink) {
+          signoutLink.textContent = "Sign out";
+          signoutLink.href = "#";
+          signoutLink.setAttribute("onclick", "logoutUser(event)");
+        }
+        // Display user's exact name from database session
+        const headerEl = document.querySelector(".font-serif");
+        if (headerEl)
+          headerEl.textContent = `Madame ${window.Session.first_name}.`;
+      }
+
+      function renderWishlist() {
+        const ids = window.Shop.getWishlist();
+        const items = window.PRODUCTS.filter((p) => ids.includes(p.id));
+        const root = document.getElementById("wishlist-content");
+        if (items.length === 0) {
+          root.innerHTML = `<p class="text-muted"
       style="margin-top:2rem">You haven't
       saved any pieces yet. Browse the <a
       href="./shop.html"
       class="link-underline"
       style="color:var(--foreground)">collection</a>.</p>`;
-             return;      }
-      root.innerHTML = `<div
-      class="wishlist-grid">${items.map(p =>
-      `        <div class="wishlist-item">
+          return;
+        }
+        root.innerHTML = `<div
+      class="wishlist-grid">${items
+        .map(
+          (p) =>
+            `        <div class="wishlist-item">
             <a
       href="./product.html?id=${p.id}"
       class="img"><img src="../${p.front}"
@@ -177,21 +208,32 @@ updated.')"
                <button class="link-underline"
       data-rm="${p.id}"
       style="font-size:12px;margin-top:.5rem">Remove</button>
-             </div>`).join("")}</div>`;
-      root.querySelectorAll("[data-rm]").forEach(b
-      => b.onclick = () => {
-      window.Shop.toggleWishlist(b.dataset.rm);
-      renderWishlist(); });    }
+             </div>`,
+        )
+        .join("")}</div>`;
+        root.querySelectorAll("[data-rm]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              window.Shop.toggleWishlist(b.dataset.rm);
+              renderWishlist();
+            }),
+        );
+      }
       renderWishlist();
-      document.querySelectorAll("[data-tab]").forEach(btn
-      => btn.onclick = () => {      const t =
-      btn.dataset.tab;
-      document.querySelectorAll("[data-tab]").forEach(b
-      => b.classList.toggle("active",
-      b===btn));
-      document.querySelectorAll(".tab-panel").forEach(p
-      => p.classList.toggle("active",
-      p.dataset.panel===t));    });
+      document.querySelectorAll("[data-tab]").forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            const t = btn.dataset.tab;
+            document
+              .querySelectorAll("[data-tab]")
+              .forEach((b) => b.classList.toggle("active", b === btn));
+            document
+              .querySelectorAll(".tab-panel")
+              .forEach((p) =>
+                p.classList.toggle("active", p.dataset.panel === t),
+              );
+          }),
+      );
     </script>
   </body>
 </html>

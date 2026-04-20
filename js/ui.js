@@ -40,6 +40,20 @@
   };
   window.ICONS = ICONS;
 
+  // Helper to fetch session
+  window.Session = { logged_in: false, first_name: "", role: "" };
+  try {
+    var checkUrl = window.location.pathname.includes("/pages/")
+      ? "../api/check_session.php"
+      : "api/check_session.php";
+    var req = new XMLHttpRequest();
+    req.open("GET", checkUrl, false); // Synchronous fetch so layout doesn't flicker
+    req.send(null);
+    if (req.status === 200) {
+      window.Session = JSON.parse(req.responseText);
+    }
+  } catch (e) {}
+
   function header() {
     const navLinks = NAV.map(
       (n) => `<a href="${n.href}" class="link-underline">${n.label}</a>`,
@@ -47,6 +61,14 @@
     const drawerLinks = NAV.map(
       (n) => `<a href="${n.href}">${n.label}</a>`,
     ).join("");
+
+    // Switch between "Login" and "Dashboard/Logout" depending on Session
+    const userLink = window.Session.logged_in
+      ? window.Session.role === "admin"
+        ? rootPrefix + "admin/index.html"
+        : pagePrefix + "dashboard.html"
+      : pagePrefix + "login.html";
+
     return `
       <header class="header" id="site-header">
         <div class="container-luxe header-inner">
@@ -55,7 +77,7 @@
           <a href="${rootPrefix + "index.html"}" class="brand"><b>EAGLE CLAVOUR</b></a>
           <div class="nav-icons">
             <button id="search-open" aria-label="Search">${ICONS.search}</button>
-            <a href="${pagePrefix + "login.html"}" aria-label="Account" class="icon-only-sm">${ICONS.user}</a>
+            <a href="${userLink}" aria-label="Account" class="icon-only-sm" title="${window.Session.logged_in ? "My Dashboard" : "Login"}">${ICONS.user}</a>
             <a href="${pagePrefix + "dashboard.html"}" aria-label="Wishlist" class="icon-only-sm">${ICONS.heart}</a>
             <a href="${pagePrefix + "cart.html"}" aria-label="Cart" class="cart-link">${ICONS.bag}<span class="cart-count" data-cart-count>0</span></a>
           </div>
@@ -69,7 +91,8 @@
         <nav class="container-luxe drawer-nav">
           ${drawerLinks}
           <div class="secondary eyebrow">
-            <a href="${pagePrefix + "login.html"}">Account</a>
+            <a href="${userLink}">${window.Session.logged_in ? "My Account" : "Login"}</a>
+            ${window.Session.logged_in ? `<a href="#" onclick="logoutUser(event)">Logout</a>` : `<a href="${pagePrefix}register.html">Register</a>`}
             <a href="${pagePrefix + "contact.html"}">Contact</a>
           </div>
         </nav>
@@ -150,6 +173,24 @@
       </footer>
     `;
   }
+
+  window.logoutUser = async (e) => {
+    e.preventDefault();
+    try {
+      const logoutUrl = window.location.pathname.includes("/pages/")
+        ? "../api/logout.php"
+        : "api/logout.php";
+      await fetch(logoutUrl);
+      window.toast("Logged out successfully");
+      setTimeout(() => {
+        window.location.href = window.location.pathname.includes("/pages/")
+          ? "../index.html"
+          : "index.html";
+      }, 500);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   function bindNavbar() {
     const drawer = document.getElementById("mobile-drawer");

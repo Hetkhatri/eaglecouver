@@ -1,55 +1,133 @@
 ﻿<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Sign In â€” eagle clavour</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/styles.css" />
-<meta property="og:title" content="eagle clavour - The art of quiet presence" />
-    <meta property="og:description" content="eagle clavour - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998." />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign In â€” eagle clavour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <meta
+      property="og:title"
+      content="eagle clavour - The art of quiet presence"
+    />
+    <meta
+      property="og:description"
+      content="eagle clavour - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998."
+    />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>" />
-</head>
-<body>
-<main>
-  <section class="container-luxe auth-grid">
-    <div class="auth-intro">
-      <p class="eyebrow">The eagle clavour</p>
-      <h1>Welcome back.</h1>
-      <p>Access your account to follow your orders, manage your wishlist and receive private invitations from the eagle clavour.</p>
-    </div>
-    <div class="auth-form">
-      <p class="eyebrow" style="display:block">Account</p>
-      <h2 style="margin-top:.75rem">Sign in</h2>
-      <form id="login-form">
-        <div><label class="label-luxe">Email</label><input type="email" required class="input-luxe" /></div>
-        <div><label class="label-luxe">Password</label><input type="password" required class="input-luxe" /></div>
-        <div class="row">
-          <label><input type="checkbox" /> Remember me</label>
-          <a href="#" class="link-underline">Forgot password?</a>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>"
+    />
+  </head>
+  <body>
+    <main>
+      <section class="container-luxe auth-grid">
+        <div class="auth-intro">
+          <p class="eyebrow">The eagle clavour</p>
+          <h1>Welcome back.</h1>
+          <p>
+            Access your account to follow your orders, manage your wishlist and
+            receive private invitations from the eagle clavour.
+          </p>
         </div>
-        <button class="btn-luxe btn-full"><span>Sign in</span></button>
-      </form>
-      <p class="below">New to the eagle clavour? <a href="./register.html" class="link-underline">Create an account</a></p>
-    </div>
-  </section>
-</main>
-<script src="../js/data.js"></script>
-<script src="../js/shop.js"></script>
-<script src="../js/ui.js"></script>
-<script>
-  window.mountLayout();
-  document.getElementById("login-form").onsubmit = (e) => {
-    e.preventDefault();
-    window.toast("Welcome back.");
-    setTimeout(() => window.location.href = "./dashboard.html", 600);
-  };
-</script>
-</body>
+        <div class="auth-form">
+          <p class="eyebrow" style="display: block">Account</p>
+          <h2 style="margin-top: 0.75rem">Sign in</h2>
+          <form id="login-form">
+            <div>
+              <label class="label-luxe">Email</label
+              ><input type="email" id="email" required class="input-luxe" />
+            </div>
+            <div>
+              <label class="label-luxe">Password</label
+              ><input
+                type="password"
+                id="password"
+                required
+                class="input-luxe"
+              />
+            </div>
+            <div class="row">
+              <label><input type="checkbox" id="remember" /> Remember me</label>
+              <a href="#" class="link-underline">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-luxe btn-full">
+              <span>Sign in</span>
+            </button>
+          </form>
+          <p class="below">
+            New to the eagle clavour?
+            <a href="./register.html" class="link-underline"
+              >Create an account</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="../js/data.js"></script>
+    <script src="../js/shop.js"></script>
+    <script src="../js/ui.js"></script>
+    <script>
+      window.mountLayout();
+      // Prevent logged-in users from seeing the login page
+      if (window.Session && window.Session.logged_in) {
+        if (
+          window.Session.role === "admin" ||
+          window.Session.role === "super_admin"
+        ) {
+          window.location.replace("../admin/index.html");
+        } else {
+          window.location.replace("./dashboard.html");
+        }
+      }
+
+      document.getElementById("login-form").onsubmit = async (e) => {
+        e.preventDefault();
+
+        const body = {
+          email: document.getElementById("email").value,
+          password: document.getElementById("password").value,
+          remember: document.getElementById("remember").checked,
+        };
+
+        try {
+          const response = await fetch("../api/login.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+
+          const data = await response.json();
+
+          if (data.status === "success") {
+            window.toast("Welcome back.");
+
+            // If the user logging in is an admin, take them to the admin dashboard, else customer dashboard
+            if (data.role === "admin" || data.role === "super_admin") {
+              setTimeout(
+                () => (window.location.href = "../admin/index.html"),
+                600,
+              );
+            } else {
+              setTimeout(
+                () => (window.location.href = "./dashboard.html"),
+                600,
+              );
+            }
+          } else {
+            window.toast("Error: " + data.message);
+          }
+        } catch (err) {
+          window.toast("Something went wrong. Please try again.");
+          console.error(err);
+        }
+      };
+    </script>
+  </body>
 </html>
-
-
-

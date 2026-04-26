@@ -1,10 +1,10 @@
-﻿// Shop store: cart + wishlist persisted in localStorage
+// Shop store: cart + wishlist persisted in localStorage
 (function () {
   const CART_KEY = "ma_cart",
     WISH_KEY = "ma_wish";
   const read = (k, d) => {
     try {
-      return JSON.parse(localStorage.getItem(k)) ?? d;
+      return JSON.parse(localStorage.getItem(k)) || d;
     } catch {
       return d;
     }

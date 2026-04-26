@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Your Email - eagle clavour</title>
+    <meta
+      name="description"
+      content="Enter the six-digit verification code sent to your email to securely sign in."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- Design tokens ---------- */
+      :root {
+        --bg: #efe6d6;
+        --bg-deep: #d9cdb6;
+        --card: #fbf8f1;
+        --card-2: #f4ecdb;
+        --text: #0f0f0f;
+        --muted: #6b6359;
+        --border: #e3dccd;
+        --gold: #c9a24a;
+        --gold-light: #e6c987;
+        --gold-deep: #8a6a2e;
+        --black: #0a0a0a;
+        --white: #ffffff;
+        --error: #b3261e;
+        --success: #2f7a44;
+        --radius: 20px;
+        --shadow:
+          0 50px 100px -30px rgba(40, 28, 10, 0.35),
+          0 20px 40px -20px rgba(40, 28, 10, 0.18), 0 1px 0 0 #fff inset,
+          0 0 0 1px rgba(201, 162, 74, 0.08);
+        --gold-glow: 0 0 40px rgba(201, 162, 74, 0.28);
+        --gradient-gold: linear-gradient(
+          135deg,
+          #e6c987 0%,
+          #c9a24a 50%,
+          #8a6a2e 100%
+        );
+        --gradient-gold-line: linear-gradient(
+          90deg,
+          transparent,
+          rgba(201, 162, 74, 0.6),
+          transparent
+        );
+        --gradient-card: linear-gradient(180deg, #fdfaf3 0%, #f3ead8 100%);
+        --gradient-bg: radial-gradient(
+          ellipse at top,
+          #f0e7d2 0%,
+          #ddd0b6 60%,
+          #cfc0a3 100%
+        );
+      }
+
+      /* ---------- Reset ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        color: var(--text);
+        background: var(--gradient-bg);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .serif {
+        font-family: "Playfair Display", Georgia, serif;
+        letter-spacing: -0.015em;
+      }
+
+      /* ---------- Layout ---------- */
+      .page {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 16px;
+        overflow: hidden;
+      }
+      .bg-halo {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .bg-halo::before {
+        content: "";
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        border-radius: 50%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(201, 162, 74, 0.18);
+        filter: blur(80px);
+      }
+      .bg-halo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(239, 230, 214, 0.4),
+          rgba(239, 230, 214, 0.7)
+        );
+      }
+
+      /* ---------- Card ---------- */
+      .card {
+        position: relative;
+        width: 100%;
+        max-width: 460px;
+        padding: 56px 44px;
+        border-radius: var(--radius);
+        background: var(--gradient-card);
+        box-shadow: var(--shadow);
+        animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      /* gold hairline border */
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: var(--radius);
+        background: linear-gradient(
+          160deg,
+          rgba(230, 201, 135, 0.7),
+          transparent 35%,
+          transparent 65%,
+          rgba(138, 106, 46, 0.5)
+        );
+        -webkit-mask:
+          linear-gradient(#000, #000) content-box,
+          linear-gradient(#000, #000);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      /* corner ornaments */
+      .corner {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border: 0 solid rgba(201, 162, 74, 0.55);
+        pointer-events: none;
+      }
+      .corner.tl {
+        top: 18px;
+        left: 18px;
+        border-left-width: 1px;
+        border-top-width: 1px;
+      }
+      .corner.tr {
+        top: 18px;
+        right: 18px;
+        border-right-width: 1px;
+        border-top-width: 1px;
+      }
+      .corner.bl {
+        bottom: 18px;
+        left: 18px;
+        border-bottom-width: 1px;
+        border-left-width: 1px;
+      }
+      .corner.br {
+        bottom: 18px;
+        right: 18px;
+        border-bottom-width: 1px;
+        border-right-width: 1px;
+      }
+
+      /* ---------- Brand / monogram ---------- */
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+      .medallion {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--gradient-gold);
+        box-shadow: var(--gold-glow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .medallion-inner {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: 24px;
+        color: var(--text);
+      }
+      .brand-name {
+        margin-top: 14px;
+        font-size: 10px;
+        letter-spacing: 0.5em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .brand-name .gold {
+        font-weight: 500;
+      }
+      .gold {
+        background: var(--gradient-gold);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .brand-line {
+        margin-top: 12px;
+        height: 1px;
+        width: 64px;
+        background: var(--gradient-gold-line);
+      }
+
+      /* ---------- Header ---------- */
+      .header {
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.45em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 12px;
+      }
+      .title {
+        font-size: 2.4rem;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+      .title .ital {
+        font-style: italic;
+      }
+      .subtitle {
+        margin: 16px auto 0;
+        max-width: 300px;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .email {
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--text);
+      }
+
+      /* ---------- OTP inputs ---------- */
+      .otp {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 38px;
+      }
+      .otp input {
+        width: 52px;
+        height: 64px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--card);
+        text-align: center;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 26px;
+        font-weight: 500;
+        color: var(--text);
+        outline: none;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow:
+          0 1px 0 0 #fff inset,
+          0 2px 8px -4px rgba(40, 28, 10, 0.08);
+        caret-color: var(--gold);
+      }
+      .otp input:hover {
+        border-color: rgba(201, 162, 74, 0.5);
+      }
+      .otp input:focus {
+        border-color: var(--gold);
+        box-shadow:
+          0 0 0 3px rgba(201, 162, 74, 0.18),
+          0 0 20px rgba(201, 162, 74, 0.18),
+          0 1px 0 0 #fff inset;
+        transform: translateY(-1px);
+      }
+      .otp input.filled {
+        border-color: rgba(201, 162, 74, 0.55);
+        background: linear-gradient(180deg, #fdfaf3, #f3ead8);
+      }
+      .otp input.error {
+        border-color: rgba(179, 38, 30, 0.6) !important;
+      }
+      .otp.shake {
+        animation: shake 0.45s ease-in-out;
+      }
+
+      /* ---------- Status ---------- */
+      .status {
+        min-height: 22px;
+        margin-top: 18px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+      }
+      .status.error {
+        color: var(--error);
+      }
+      .status.success {
+        color: var(--success);
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        padding: 18px 24px;
+        margin-top: 10px;
+        background: var(--black);
+        color: #fff;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--gradient-gold);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: -1;
+      }
+      .btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 253, 245, 0.35),
+          transparent
+        );
+        transition: left 0.7s ease;
+        z-index: -1;
+      }
+      .btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px -12px rgba(201, 162, 74, 0.55);
+      }
+      .btn:hover:not(:disabled)::before {
+        opacity: 1;
+      }
+      .btn:hover:not(:disabled)::after {
+        left: 120%;
+      }
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* ---------- Resend ---------- */
+      .resend {
+        margin-top: 26px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .resend button {
+        margin-left: 6px;
+        color: var(--gold);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        transition: opacity 0.2s ease;
+      }
+      .resend button:hover:not(:disabled) {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .resend button:disabled {
+        color: var(--muted);
+        cursor: not-allowed;
+      }
+
+      /* ---------- Ornament divider ---------- */
+      .ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: 32px 0;
+      }
+      .ornament::before,
+      .ornament::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--gradient-gold-line);
+      }
+      .diamond {
+        color: rgba(201, 162, 74, 0.7);
+        transform: rotate(45deg);
+        display: inline-block;
+        font-size: 10px;
+      }
+
+      /* ---------- Back link ---------- */
+      .back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: rgba(15, 15, 15, 0.7);
+        transition: color 0.3s ease;
+      }
+      .back:hover {
+        color: var(--gold);
+      }
+      .back .arrow {
+        transition: transform 0.3s ease;
+      }
+      .back:hover .arrow {
+        transform: translateX(-4px);
+      }
+
+      /* ---------- Footer ---------- */
+      .footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 18px;
+        text-align: center;
+        font-size: 10px;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: rgba(107, 99, 89, 0.85);
+      }
+      .footer .dot {
+        margin: 0 10px;
+        color: rgba(201, 162, 74, 0.6);
+      }
+
+      /* ---------- Animations ---------- */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-8px);
+        }
+        40%,
+        80% {
+          transform: translateX(8px);
+        }
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 480px) {
+        .card {
+          padding: 44px 24px;
+        }
+        .title {
+          font-size: 2rem;
+        }
+        .otp {
+          gap: 8px;
+        }
+        .otp input {
+          width: 44px;
+          height: 58px;
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="bg-halo" aria-hidden="true"></div>
+
+      <section class="card" aria-labelledby="otp-title">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+
+        <div class="brand">
+          <div class="medallion">
+            <div class="medallion-inner">M</div>
+          </div>
+          <p class="brand-name">Maison <span class="gold">Étoile</span></p>
+          <div class="brand-line"></div>
+        </div>
+
+        <header class="header">
+          <p class="eyebrow">Email Verification</p>
+          <h1 id="otp-title" class="serif title">
+            Verify <span class="ital gold">Your Email</span>
+          </h1>
+          <p class="subtitle">Enter the six-digit code we sent to</p>
+          <p class="email" id="email">s***@gmail.com</p>
+        </header>
+
+        <div class="otp" id="otp" onpaste="handlePaste(event)">
+          <input
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="1"
+            aria-label="Digit 1"
+          />
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            aria-label="Digit 2"
+          />
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            aria-label="Digit 3"
+          />
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            aria-label="Digit 4"
+          />
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            aria-label="Digit 5"
+          />
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            aria-label="Digit 6"
+          />
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+
+        <button type="button" class="btn" id="verifyBtn" disabled>
+          Verify &amp; Sign In
+        </button>
+
+        <div class="resend">
+          Didn’t receive the code?
+          <button type="button" id="resendBtn" disabled>Resend in 30s</button>
+        </div>
+
+        <div class="ornament"><span class="diamond">◆</span></div>
+
+        <a href="#" class="back"><span class="arrow">←</span> Back to Login</a>
+      </section>
+
+      <footer class="footer">
+        © 2026 Maison Étoile <span class="dot">◆</span> Secure Sign In
+      </footer>
+    </div>
+
+    <script>
+      // ----------- Configuration -----------
+      const RESEND_SECONDS = 30;
+      const DEMO_CODE = "123456"; // replace with real verification call
+
+      // ----------- Elements -----------
+      const inputs = Array.from(document.querySelectorAll("#otp input"));
+      const otpWrap = document.getElementById("otp");
+      const status = document.getElementById("status");
+      const verifyBtn = document.getElementById("verifyBtn");
+      const resendBtn = document.getElementById("resendBtn");
+
+      // ----------- Auto focus first input -----------
+      window.addEventListener("load", () => inputs[0].focus());
+
+      // ----------- Input handlers -----------
+      inputs.forEach((input, i) => {
+        input.addEventListener("input", (e) => {
+          const v = e.target.value.replace(/\D/g, "").slice(-1);
+          e.target.value = v;
+          e.target.classList.toggle("filled", !!v);
+          clearError();
+          if (v && i < inputs.length - 1) inputs[i + 1].focus();
+          updateVerifyState();
+        });
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace") {
+            if (!input.value && i > 0) {
+              inputs[i - 1].focus();
+              inputs[i - 1].value = "";
+              inputs[i - 1].classList.remove("filled");
+              e.preventDefault();
+              updateVerifyState();
+            }
+          } else if (e.key === "ArrowLeft" && i > 0) {
+            inputs[i - 1].focus();
+          } else if (e.key === "ArrowRight" && i < inputs.length - 1) {
+            inputs[i + 1].focus();
+          } else if (e.key === "Enter") {
+            verifyBtn.click();
+          }
+        });
+
+        input.addEventListener("focus", (e) => e.target.select());
+      });
+
+      // ----------- Paste handler -----------
+      function handlePaste(e) {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData)
+          .getData("text")
+          .replace(/\D/g, "")
+          .slice(0, inputs.length);
+        if (!text) return;
+        inputs.forEach((inp, idx) => {
+          inp.value = text[idx] || "";
+          inp.classList.toggle("filled", !!text[idx]);
+        });
+        inputs[Math.min(text.length, inputs.length - 1)].focus();
+        updateVerifyState();
+      }
+
+      // ----------- Helpers -----------
+      function getCode() {
+        return inputs.map((i) => i.value).join("");
+      }
+
+      function updateVerifyState() {
+        verifyBtn.disabled = getCode().length !== inputs.length;
+      }
+
+      function clearError() {
+        status.className = "status";
+        status.textContent = "";
+        inputs.forEach((i) => i.classList.remove("error"));
+      }
+
+      function showError(msg) {
+        status.className = "status error";
+        status.textContent = msg;
+        inputs.forEach((i) => i.classList.add("error"));
+        otpWrap.classList.add("shake");
+        setTimeout(() => otpWrap.classList.remove("shake"), 500);
+      }
+
+      function showSuccess(msg) {
+        status.className = "status success";
+        status.textContent = msg;
+      }
+
+      // ----------- Verify -----------
+      verifyBtn.addEventListener("click", async () => {
+        const code = getCode();
+        if (code.length !== inputs.length) return;
+        verifyBtn.disabled = true;
+        const oldText = verifyBtn.textContent;
+        verifyBtn.textContent = "Verifying...";
+
+        // We must grab the 'email' that was verifying. Let's assume it was passed via sessionStorage
+        const emailToVerify =
+          sessionStorage.getItem("pending_verification_email") ||
+          "test@example.com";
+
+        try {
+          const response = await fetch("../api/verify_otp.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: emailToVerify, otp_code: code }),
+          });
+          const data = await response.json();
+
+          if (data.status === "success") {
+            showSuccess("✓ Verified â€” Signing you in...");
+            sessionStorage.removeItem("pending_verification_email");
+            setTimeout(() => (window.location.href = "./dashboard.html"), 1000);
+          } else {
+            showError(
+              data.message || "Invalid verification code. Please try again.",
+            );
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = oldText;
+          }
+        } catch (err) {
+          showError("Something went wrong communicating with the server.");
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = oldText;
+        }
+      });
+
+      // ----------- Resend countdown -----------
+      let secondsLeft = RESEND_SECONDS;
+      let timer;
+      function startCountdown() {
+        secondsLeft = RESEND_SECONDS;
+        resendBtn.disabled = true;
+        resendBtn.textContent = `Resend in ${secondsLeft}s`;
+        clearInterval(timer);
+        timer = setInterval(() => {
+          secondsLeft--;
+          if (secondsLeft <= 0) {
+            clearInterval(timer);
+            resendBtn.disabled = false;
+            resendBtn.textContent = "Resend Code";
+          } else {
+            resendBtn.textContent = `Resend in ${secondsLeft}s`;
+          }
+        }, 1000);
+      }
+      startCountdown();
+
+      resendBtn.addEventListener("click", async () => {
+        if (resendBtn.disabled) return;
+        inputs.forEach((i) => {
+          i.value = "";
+          i.classList.remove("filled");
+        });
+        clearError();
+        inputs[0].focus();
+        updateVerifyState();
+        startCountdown();
+
+        // Trigger your resend API here
+        const emailToVerify =
+          sessionStorage.getItem("pending_verification_email") || "";
+        if (!emailToVerify) {
+          showError("No email found to resend to.");
+          return;
+        }
+
+        try {
+          const response = await fetch("../api/resend_otp.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: emailToVerify }),
+          });
+          const data = await response.json();
+          if (data.status === "success") {
+            showSuccess("A new code was sent to your email.");
+          } else {
+            showError(data.message || "Failed to resend code.");
+          }
+        } catch (e) {
+          showError("Something went wrong requesting a new code.");
+        }
+      });
+    </script>
+  </body>
+</html>

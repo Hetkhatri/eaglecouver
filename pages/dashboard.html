@@ -24,13 +24,7 @@ hand-finished in our Indian studios
 since 1998."
     />
     <meta property="og:type" content="website" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg
-xmlns='http://www.w3.org/2000/svg'
-viewBox='0 0 100 100'><text y='.9em'
-font-size='90'>E</text></svg>"
-    />
+  <link rel="icon" type="image/png" href="../logo.png" />
   </head>
   <body>
     <main>
@@ -40,7 +34,7 @@ font-size='90'>E</text></svg>"
           class="font-serif"
           style="font-size: clamp(2.25rem, 6vw, 3.75rem); margin-top: 0.75rem"
         >
-          Madame Léa.
+          Customer Profile.
         </h1>
         <div class="dash-grid">
           <aside>
@@ -61,69 +55,48 @@ font-size='90'>E</text></svg>"
           <div>
             <div class="tab-panel active" data-panel="Profile">
               <h2>Personal information</h2>
-              <div
-                class="field-grid"
-                style="margin-top: 2rem; max-width: 36rem"
-              >
-                <div>
-                  <label class="label-luxe">First name</label
-                  ><input value="Léa" class="input-luxe" />
+              <form id="profile-form">
+                <div
+                  class="field-grid"
+                  style="margin-top: 2rem; max-width: 36rem"
+                >
+                  <div>
+                    <label class="label-luxe">First name</label
+                    ><input id="pf_first_name" required class="input-luxe" />
+                  </div>
+                  <div>
+                    <label class="label-luxe">Last name</label
+                    ><input id="pf_last_name" required class="input-luxe" />
+                  </div>
+                  <div class="full">
+                    <label class="label-luxe">Email</label
+                    ><input
+                      type="email"
+                      id="pf_email"
+                      required
+                      class="input-luxe"
+                    />
+                  </div>
+                  <div class="full">
+                    <label class="label-luxe">Phone</label
+                    ><input id="pf_phone" class="input-luxe" />
+                  </div>
                 </div>
-                <div>
-                  <label class="label-luxe">Last name</label
-                  ><input value="Marchand" class="input-luxe" />
-                </div>
-                <div class="full">
-                  <label class="label-luxe">Email</label
-                  ><input value="lea@eagle clavour.com" class="input-luxe" />
-                </div>
-                <div class="full">
-                  <label class="label-luxe">Phone</label
-                  ><input value="+33 6 12 34 56 78" class="input-luxe" />
-                </div>
-              </div>
-              <button
-                class="btn-luxe"
-                style="margin-top: 2.5rem"
-                onclick="
-                  window.toast('Saved.', 'Yourdetails have been updated.')
-                "
-              >
-                <span>Save changes</span>
-              </button>
+                <button
+                  type="submit"
+                  class="btn-luxe"
+                  style="margin-top: 2.5rem"
+                  id="pf_save_btn"
+                >
+                  <span>Save changes</span>
+                </button>
+              </form>
             </div>
             <div class="tab-panel" data-panel="Orders">
               <h2>Order history</h2>
-              <table class="orders-table">
-                <thead>
-                  <tr>
-                    <th>Order</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="font-serif">AURE-7H2K9P</td>
-                    <td>12 March 2026</td>
-                    <td><span class="badge">Delivered</span></td>
-                    <td class="tabular">?2,48,000</td>
-                  </tr>
-                  <tr>
-                    <td class="font-serif">AURE-3J9X1B</td>
-                    <td>04 February 2026</td>
-                    <td><span class="badge">In transit</span></td>
-                    <td class="tabular">?1,89,000</td>
-                  </tr>
-                  <tr>
-                    <td class="font-serif">AURE-9P2L4M</td>
-                    <td>21 December 2025</td>
-                    <td><span class="badge">Delivered</span></td>
-                    <td class="tabular">?69,000</td>
-                  </tr>
-                </tbody>
-              </table>
+              <p class="text-muted" style="margin-top: 2rem">
+                You have no orders yet.
+              </p>
             </div>
             <div class="tab-panel" data-panel="Wishlist">
               <h2>Wishlist</h2>
@@ -131,68 +104,170 @@ font-size='90'>E</text></svg>"
             </div>
             <div class="tab-panel" data-panel="Addresses">
               <h2>Saved addresses</h2>
-              <div class="address-grid">
-                <div class="address-card">
-                  <p class="eyebrow">Default · Home</p>
-                  <p class="name">Léa Marchand</p>
-                  <p class="lines">
-                    12 rue Saint-Honoré<br />75001 Delhi, India<br />+33 6 12 34
-                    56 78
-                  </p>
-                </div>
-                <button class="address-add">+ Add address</button>
+              <div id="addresses-container" class="address-grid">
+                <p class="text-muted" style="margin-top: 2rem">
+                  Loading addresses...
+                </p>
               </div>
+              <button
+                class="address-add"
+                id="btn-add-address"
+                style="margin-top: 1rem"
+              >
+                + Add address
+              </button>
+
+              <form
+                id="add-address-form"
+                style="display: none; margin-top: 2rem; max-width: 36rem"
+              >
+                <h3>Add a new address</h3>
+                <div class="field-grid" style="margin-top: 1.5rem">
+                  <div>
+                    <label class="label-luxe">Label (e.g., Home)</label>
+                    <input
+                      id="addr_label"
+                      required
+                      class="input-luxe"
+                      value="Home"
+                    />
+                  </div>
+                  <div>
+                    <label class="label-luxe">Recipient Name</label>
+                    <input id="addr_recipient" required class="input-luxe" />
+                  </div>
+                  <div class="full">
+                    <label class="label-luxe">Address Line 1</label>
+                    <input id="addr_line1" required class="input-luxe" />
+                  </div>
+                  <div class="full">
+                    <label class="label-luxe">Address Line 2 (Optional)</label>
+                    <input id="addr_line2" class="input-luxe" />
+                  </div>
+                  <div>
+                    <label class="label-luxe">City</label>
+                    <input id="addr_city" required class="input-luxe" />
+                  </div>
+                  <div>
+                    <label class="label-luxe">State / Province</label>
+                    <input id="addr_state" required class="input-luxe" />
+                  </div>
+                  <div>
+                    <label class="label-luxe">Postal Code</label>
+                    <input id="addr_zip" required class="input-luxe" />
+                  </div>
+                  <div>
+                    <label class="label-luxe">Country</label>
+                    <input
+                      id="addr_country"
+                      required
+                      class="input-luxe"
+                      value="India"
+                    />
+                  </div>
+                  <div class="full">
+                    <label class="label-luxe">Phone Number</label>
+                    <input id="addr_phone" required class="input-luxe" />
+                  </div>
+                  <div
+                    class="full"
+                    style="display: flex; align-items: center; gap: 0.5rem"
+                  >
+                    <input
+                      type="checkbox"
+                      id="addr_default"
+                      style="width: 1.25rem; height: 1.25rem"
+                    />
+                    <label for="addr_default" style="margin: 0"
+                      >Set as default address</label
+                    >
+                  </div>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem">
+                  <button type="submit" class="btn-luxe" id="addr_save_btn">
+                    <span>Save address</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-luxe"
+                    id="addr_cancel_btn"
+                    style="background: #f3f4f6; color: #0f0f0f"
+                  >
+                    <span>Cancel</span>
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
       </section>
     </main>
     <script src="../js/data.js"></script>
-    <script src="../js/shop.js"></script>
-    <script src="../js/ui.js"></script>
+    <script src="../js/shop.js?v=2"></script>
+    <script src="../js/ui.js?v=2"></script>
     <script>
-      window.mountLayout();
+      try {
+        window.mountLayout();
 
-      // Validate Session before rendering
-      const signoutLink = document.getElementById("auth-link");
-      if (!window.Session || !window.Session.logged_in) {
-        if (signoutLink) {
-          signoutLink.textContent = "Login";
-          signoutLink.href = "./login.html";
-          signoutLink.removeAttribute("onclick");
-        }
-        window.location.replace("./login.html");
-      } else if (
-        window.Session.role === "admin" ||
-        window.Session.role === "super_admin"
-      ) {
-        window.location.replace("../admin/index.html");
-      } else {
-        if (signoutLink) {
-          signoutLink.textContent = "Sign out";
-          signoutLink.href = "#";
-          signoutLink.setAttribute("onclick", "logoutUser(event)");
-        }
-        // Display user's exact name from database session
+        // Validate Session before rendering
+        const signoutLink = document.getElementById("auth-link");
         const headerEl = document.querySelector(".font-serif");
-        if (headerEl)
-          headerEl.textContent = `Madame ${window.Session.first_name}.`;
-      }
 
-      function renderWishlist() {
-        const ids = window.Shop.getWishlist();
-        const items = window.PRODUCTS.filter((p) => ids.includes(p.id));
-        const root = document.getElementById("wishlist-content");
-        if (items.length === 0) {
-          root.innerHTML = `<p class="text-muted"
+        if (!window.Session || !window.Session.logged_in) {
+          if (signoutLink) {
+            signoutLink.textContent = "Login";
+            signoutLink.href = "./login.html";
+            signoutLink.removeAttribute("onclick");
+          }
+          if (headerEl) headerEl.textContent = "Guest.";
+
+          // Hide sensitive tabs if logged out
+          document
+            .querySelectorAll(
+              '[data-tab="Profile"], [data-tab="Orders"], [data-tab="Addresses"]',
+            )
+            .forEach((t) => (t.style.display = "none"));
+
+          // Force Wishlist tab active
+          document
+            .querySelectorAll("[data-tab]")
+            .forEach((b) => b.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-panel")
+            .forEach((p) => p.classList.remove("active"));
+          const wlTab = document.querySelector('[data-tab="Wishlist"]');
+          const wlPanel = document.querySelector('[data-panel="Wishlist"]');
+          if (wlTab) wlTab.classList.add("active");
+          if (wlPanel) wlPanel.classList.add("active");
+        } else if (
+          window.Session.role === "admin" ||
+          window.Session.role === "super_admin"
+        ) {
+          window.location.replace("../admin/index.html");
+        } else {
+          if (signoutLink) {
+            signoutLink.textContent = "Sign out";
+            signoutLink.href = "#";
+            signoutLink.setAttribute("onclick", "logoutUser(event)");
+          }
+          // Header will be set after profile fetch
+        }
+
+        function renderWishlist() {
+          if (!window.Shop || !window.PRODUCTS) return;
+          const ids = window.Shop.getWishlist();
+          const items = window.PRODUCTS.filter((p) => ids.includes(p.id));
+          const root = document.getElementById("wishlist-content");
+          if (items.length === 0) {
+            root.innerHTML = `<p class="text-muted"
       style="margin-top:2rem">You haven't
       saved any pieces yet. Browse the <a
       href="./shop.html"
       class="link-underline"
       style="color:var(--foreground)">collection</a>.</p>`;
-          return;
-        }
-        root.innerHTML = `<div
+            return;
+          }
+          root.innerHTML = `<div
       class="wishlist-grid">${items
         .map(
           (p) =>
@@ -211,29 +286,205 @@ font-size='90'>E</text></svg>"
              </div>`,
         )
         .join("")}</div>`;
-        root.querySelectorAll("[data-rm]").forEach(
-          (b) =>
-            (b.onclick = () => {
-              window.Shop.toggleWishlist(b.dataset.rm);
-              renderWishlist();
+          root.querySelectorAll("[data-rm]").forEach(
+            (b) =>
+              (b.onclick = () => {
+                window.Shop.toggleWishlist(b.dataset.rm);
+                renderWishlist();
+              }),
+          );
+        }
+        renderWishlist();
+        document.querySelectorAll("[data-tab]").forEach(
+          (btn) =>
+            (btn.onclick = () => {
+              const t = btn.dataset.tab;
+              document
+                .querySelectorAll("[data-tab]")
+                .forEach((b) => b.classList.toggle("active", b === btn));
+              document
+                .querySelectorAll(".tab-panel")
+                .forEach((p) =>
+                  p.classList.toggle("active", p.dataset.panel === t),
+                );
             }),
         );
+
+        // Fetch User Profile
+        async function fetchProfile() {
+          if (!window.Session || !window.Session.logged_in) return;
+          try {
+            const res = await fetch("../api/get_profile.php");
+            const result = await res.json();
+            if (result.status === "success") {
+              document.getElementById("pf_first_name").value =
+                result.data.first_name;
+              document.getElementById("pf_last_name").value =
+                result.data.last_name;
+              document.getElementById("pf_email").value = result.data.email;
+              document.getElementById("pf_phone").value =
+                result.data.phone || "";
+              // Update header with full name after fetch
+              const headerEl = document.querySelector(".font-serif");
+              if (headerEl)
+                headerEl.textContent = `${result.data.first_name} ${result.data.last_name}`;
+            } else {
+              window.toast("Error loading profile");
+            }
+          } catch (e) {}
+        }
+
+        // Handle Save Profile
+        document.getElementById("profile-form").onsubmit = async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("pf_save_btn");
+          const oldText = btn.textContent;
+          btn.textContent = "Saving...";
+          btn.disabled = true;
+
+          const data = {
+            first_name: document.getElementById("pf_first_name").value,
+            last_name: document.getElementById("pf_last_name").value,
+            email: document.getElementById("pf_email").value,
+            phone: document.getElementById("pf_phone").value,
+          };
+
+          try {
+            const res = await fetch("../api/update_profile.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            const result = await res.json();
+            if (result.status === "success") {
+              window.toast("Saved.", result.message);
+
+              // Update Header UI dynamically
+              window.Session.first_name = data.first_name;
+              window.Session.last_name = data.last_name;
+              const headerEl = document.querySelector(".font-serif");
+              if (headerEl)
+                headerEl.textContent = `${data.first_name} ${data.last_name}`;
+            } else {
+              window.toast("Error", result.message);
+            }
+          } catch (e) {
+            window.toast("Error", "Could not save profile.");
+          } finally {
+            btn.textContent = oldText;
+            btn.disabled = false;
+          }
+        };
+
+        // Initialize
+        fetchProfile();
+        fetchAddresses();
+
+        // ------------------ ADDRESSES LOGIC ------------------
+
+        const addForm = document.getElementById("add-address-form");
+        const btnAddAddr = document.getElementById("btn-add-address");
+        const btnCancelAddr = document.getElementById("addr_cancel_btn");
+        const addressesContainer = document.getElementById(
+          "addresses-container",
+        );
+
+        btnAddAddr.onclick = () => {
+          addForm.style.display = "block";
+          btnAddAddr.style.display = "none";
+        };
+
+        btnCancelAddr.onclick = () => {
+          addForm.style.display = "none";
+          btnAddAddr.style.display = "inline-block";
+          addForm.reset();
+        };
+
+        async function fetchAddresses() {
+          if (!window.Session || !window.Session.logged_in) return;
+          try {
+            const res = await fetch("../api/get_addresses.php");
+            const result = await res.json();
+            if (result.status === "success") {
+              if (result.data.length === 0) {
+                addressesContainer.innerHTML =
+                  '<p class="text-muted" style="margin-top:2rem">You do not have any saved addresses yet.</p>';
+              } else {
+                addressesContainer.innerHTML = result.data
+                  .map(
+                    (addr) => `
+                  <div class="address-card" style="border: 1px solid #e5e7eb; padding: 1.5rem;">
+                    <p class="eyebrow">${addr.is_default == 1 ? "Default &middot; " : ""}${addr.label}</p>
+                    <p class="name">${addr.recipient_name}</p>
+                    <p class="lines">
+                      ${addr.address_line1}<br/>
+                      ${addr.address_line2 ? addr.address_line2 + "<br/>" : ""}
+                      ${addr.city}, ${addr.state} ${addr.postal_code}<br/>
+                      ${addr.country}<br/>
+                      ${addr.phone}
+                    </p>
+                  </div>
+                `,
+                  )
+                  .join("");
+              }
+            } else {
+              addressesContainer.innerHTML =
+                '<p class="text-muted" style="margin-top:2rem; color:red">Error loading addresses.</p>';
+            }
+          } catch (e) {
+            addressesContainer.innerHTML =
+              '<p class="text-muted" style="margin-top:2rem; color:red">Network error loading addresses.</p>';
+          }
+        }
+
+        addForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("addr_save_btn");
+          const oldText = btn.textContent;
+          btn.textContent = "Saving...";
+          btn.disabled = true;
+
+          const data = {
+            label: document.getElementById("addr_label").value,
+            recipient_name: document.getElementById("addr_recipient").value,
+            address_line1: document.getElementById("addr_line1").value,
+            address_line2: document.getElementById("addr_line2").value,
+            city: document.getElementById("addr_city").value,
+            state: document.getElementById("addr_state").value,
+            postal_code: document.getElementById("addr_zip").value,
+            country: document.getElementById("addr_country").value,
+            phone: document.getElementById("addr_phone").value,
+            is_default: document.getElementById("addr_default").checked ? 1 : 0,
+          };
+
+          try {
+            const res = await fetch("../api/add_address.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            const result = await res.json();
+            if (result.status === "success") {
+              window.toast("Success", "Address added");
+              addForm.reset();
+              addForm.style.display = "none";
+              btnAddAddr.style.display = "inline-block";
+              fetchAddresses(); // refresh the list
+            } else {
+              window.toast("Error", result.message || "Failed to save address");
+            }
+          } catch (e) {
+            window.toast("Error", "Network error while saving address");
+          } finally {
+            btn.textContent = oldText;
+            btn.disabled = false;
+          }
+        };
+      } catch (e) {
+        alert("Dashboard Error: " + e.message);
+        console.error(e);
       }
-      renderWishlist();
-      document.querySelectorAll("[data-tab]").forEach(
-        (btn) =>
-          (btn.onclick = () => {
-            const t = btn.dataset.tab;
-            document
-              .querySelectorAll("[data-tab]")
-              .forEach((b) => b.classList.toggle("active", b === btn));
-            document
-              .querySelectorAll(".tab-panel")
-              .forEach((p) =>
-                p.classList.toggle("active", p.dataset.panel === t),
-              );
-          }),
-      );
     </script>
   </body>
 </html>

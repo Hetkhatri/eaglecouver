@@ -23,13 +23,25 @@ if (empty($email) || empty($password)) {
 
 try {
     // Find the user by Email
-    $stmt = $pdo->prepare("SELECT id, first_name, password_hash, role FROM users WHERE email = ?");
+    $stmt = $pdo->prepare("SELECT id, first_name, password_hash, role, is_verified FROM users WHERE email = ?");
     $stmt->execute([$email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     // Validate the password
     if ($user && password_verify($password, $user['password_hash'])) {
-        // Password is correct, start the session
+        
+        // Check verification first
+        if ($user['is_verified'] == 0) {
+            echo json_encode([
+                'status' => 'error', 
+                'message' => 'Please verify your email first.',
+                'requires_otp' => true,
+                'email' => $email // To help the JS immediately ask them for an OTP again
+            ]);
+            exit;
+        }
+
+        // Password correct & Verified, start the session
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['first_name'] = $user['first_name'];
         $_SESSION['role'] = $user['role'];

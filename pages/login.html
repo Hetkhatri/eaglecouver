@@ -20,10 +20,7 @@
       content="eagle clavour - quiet luxury ready-to-wear and leather, hand-finished in our Indian studios since 1998."
     />
     <meta property="og:type" content="website" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>E</text></svg>"
-    />
+    <link rel="icon" type="image/png" href="../logo.png" />
   </head>
   <body>
     <main>
@@ -104,6 +101,16 @@
           });
 
           const data = await response.json();
+
+          if (data.status === "error" && data.requires_otp) {
+            window.toast("You must verify your email first.");
+            sessionStorage.setItem("pending_verification_email", data.email);
+            setTimeout(
+              () => (window.location.href = "./otp-verification.html"),
+              1500,
+            );
+            return;
+          }
 
           if (data.status === "success") {
             window.toast("Welcome back.");

@@ -35,7 +35,7 @@ if (strlen($password) < 6) {
 }
 
 try {
-    // Check if the email already exists
+    // Only check if email exists; wait until after checking this to generate OTP
     $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
     $stmt->execute([$email]);
     if ($stmt->fetch()) {
@@ -43,22 +43,33 @@ try {
         exit;
     }
 
-    // Hash password
+    // Generate Hash and OTP
     $password_hash = password_hash($password, PASSWORD_DEFAULT);
+    $otp_code = str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
+    $otp_expiry = date('Y-m-d H:i:s', strtotime('+15 minutes'));
 
-    // Insert user into database
-    $stmt = $pdo->prepare("INSERT INTO users (first_name, last_name, email, password_hash, role) VALUES (?, ?, ?, ?, 'customer')");
-    $stmt->execute([$first_name, $last_name, $email, $password_hash]);
+    // Insert user into database with OTP info
+    $stmt = $pdo->prepare("INSERT INTO users (first_name, last_name, email, password_hash, role, is_verified, otp_code, otp_expiry) VALUES (?, ?, ?, ?, 'customer', 0, ?, ?)");
+    $stmt->execute([$first_name, $last_name, $email, $password_hash, $otp_code, $otp_expiry]);
 
-    // Get the new user's ID
-    $user_id = $pdo->lastInsertId();
+    // Send Actual Email via PHPMailer
+    require_once __DIR__ . '/mailer.php';
+    $emailSent = send_otp_email($email, $otp_code);
 
-    // Log the user in (Create Session)
-    $_SESSION['user_id'] = $user_id;
-    $_SESSION['first_name'] = $first_name;
-    $_SESSION['role'] = 'customer';
-
-    echo json_encode(['status' => 'success', 'message' => 'Account created successfully.']);
+    // Notice we do NOT login the user yet in session. They must verify via OTP page first!
+    if ($emailSent) {
+        echo json_encode([
+            'status' => 'success', 
+            'message' => 'OTP sent to your email. Please verify.', 
+            'requires_otp' => true
+        ]);
+    } else {
+        echo json_encode([
+            'status' => 'error', 
+            'message' => 'Account created, but failed to send OTP email. Please try logging in to resend.', 
+            'requires_otp' => true
+        ]);
+    }
 } catch (PDOException $e) {
     echo json_encode(['status' => 'error', 'message' => 'Registration failed: ' . $e->getMessage()]);
 }

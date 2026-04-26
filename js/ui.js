@@ -1,4 +1,4 @@
-﻿// Shared UI: layout (header/footer), toasts, navbar interactions, query helpers
+// Shared UI: layout (header/footer), toasts, navbar interactions, query helpers
 (function () {
   // Detect if we're in a page file or root
   const isInPages = window.location.pathname.includes("/pages/");
@@ -101,7 +101,7 @@
         <div class="container-luxe">
           <div class="search-row">
             ${ICONS.search}
-            <input id="search-input" autofocus placeholder="Search the eagle clavourï¿½" />
+            <input id="search-input" autofocus placeholder="Search the eagle clavour�" />
             <button id="search-close" aria-label="Close search">${ICONS.close}</button>
           </div>
           <p class="eyebrow" style="margin-top:2rem">Suggestions</p>
@@ -166,8 +166,8 @@
         </div>
         <div class="footer-bottom">
           <div class="container-luxe row">
-            <p>ï¿½ <span id="copy-year"></span> eagle clavour. All rights reserved.</p>
-            <p style="letter-spacing:.2em;text-transform:uppercase">Crafted in India ï¿½ Worn worldwide</p>
+            <p>� <span id="copy-year"></span> eagle clavour. All rights reserved.</p>
+            <p style="letter-spacing:.2em;text-transform:uppercase">Crafted in India � Worn worldwide</p>
           </div>
         </div>
       </footer>
@@ -197,23 +197,23 @@
     const search = document.getElementById("search-overlay");
     document
       .getElementById("menu-open")
-      ?.addEventListener("click", () => drawer.classList.remove("hidden"));
+      .addEventListener("click", () => drawer.classList.remove("hidden"));
     document
       .getElementById("menu-close")
-      ?.addEventListener("click", () => drawer.classList.add("hidden"));
+      .addEventListener("click", () => drawer.classList.add("hidden"));
     drawer
-      ?.querySelectorAll("a")
+      .querySelectorAll("a")
       .forEach((a) =>
         a.addEventListener("click", () => drawer.classList.add("hidden")),
       );
-    document.getElementById("search-open")?.addEventListener("click", () => {
+    document.getElementById("search-open").addEventListener("click", () => {
       search.classList.remove("hidden");
-      setTimeout(() => document.getElementById("search-input")?.focus(), 50);
+      setTimeout(() => document.getElementById("search-input").focus(), 50);
     });
     document
       .getElementById("search-close")
-      ?.addEventListener("click", () => search.classList.add("hidden"));
-    search?.addEventListener("click", (e) => {
+      .addEventListener("click", () => search.classList.add("hidden"));
+    search.addEventListener("click", (e) => {
       if (e.target === search) search.classList.add("hidden");
     });
 
@@ -224,11 +224,11 @@
     window.addEventListener("scroll", onScroll, { passive: true });
 
     refreshCartCount();
-    window.Shop?.onChange(refreshCartCount);
+    if (window.Shop) window.Shop.onChange(refreshCartCount);
   }
 
   function refreshCartCount() {
-    const n = window.Shop?.cartCount() ?? 0;
+    const n = window.Shop ? window.Shop.cartCount() : 0;
     document.querySelectorAll("[data-cart-count]").forEach((el) => {
       el.textContent = n;
       el.dataset.count = n;
@@ -259,7 +259,9 @@
 
   // Product card renderer
   window.renderProductCard = function (p) {
-    const wished = window.Shop.getWishlist().includes(p.id);
+    const wished = window.Shop
+      ? window.Shop.getWishlist().includes(p.id)
+      : false;
     return `
       <a href="${pagePrefix + "product.html?id=" + p.id}" class="product-card">
         <div class="product-card-img">

@@ -124,7 +124,15 @@
 
           const data = await response.json();
 
-          if (data.status === "success") {
+          if (data.status === "success" && data.requires_otp) {
+            window.toast(data.message);
+            // Save email in session storage so OTP page knows who is validating
+            sessionStorage.setItem("pending_verification_email", body.email);
+            setTimeout(
+              () => (window.location.href = "./otp-verification.html"),
+              600,
+            );
+          } else if (data.status === "success") {
             window.toast(data.message);
             setTimeout(() => (window.location.href = "./dashboard.html"), 600);
           } else {

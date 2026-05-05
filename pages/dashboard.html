@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Account eagle clavour</title>
+    <title>My Dashboard – Customer Account | Eagle Clavour</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -211,7 +211,7 @@ since 1998."
 
         // Validate Session before rendering
         const signoutLink = document.getElementById("auth-link");
-        const headerEl = document.querySelector(".font-serif");
+        const headerEl = document.querySelector("main h1.font-serif");
 
         if (!window.Session || !window.Session.logged_in) {
           if (signoutLink) {
@@ -325,7 +325,7 @@ since 1998."
               document.getElementById("pf_phone").value =
                 result.data.phone || "";
               // Update header with full name after fetch
-              const headerEl = document.querySelector(".font-serif");
+              const headerEl = document.querySelector("main h1.font-serif");
               if (headerEl)
                 headerEl.textContent = `${result.data.first_name} ${result.data.last_name}`;
             } else {
@@ -362,7 +362,7 @@ since 1998."
               // Update Header UI dynamically
               window.Session.first_name = data.first_name;
               window.Session.last_name = data.last_name;
-              const headerEl = document.querySelector(".font-serif");
+              const headerEl = document.querySelector("main h1.font-serif");
               if (headerEl)
                 headerEl.textContent = `${data.first_name} ${data.last_name}`;
             } else {

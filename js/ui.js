@@ -165,9 +165,8 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <div class="container-luxe row">
-            <p>� <span id="copy-year"></span> eagle clavour. All rights reserved.</p>
-            <p style="letter-spacing:.2em;text-transform:uppercase">Crafted in India � Worn worldwide</p>
+          <div class="container-luxe" style="text-align: center; padding: 2rem 0;">
+            <p style="margin: 0; font-size: 0.875rem;">© ${new Date().getFullYear()} Eagle Clavour. All Rights Reserved.</p>
           </div>
         </div>
       </footer>
@@ -297,7 +296,6 @@
     const main = document.querySelector("main");
     if (main) main.insertAdjacentHTML("afterend", footer());
     else document.body.insertAdjacentHTML("beforeend", footer());
-    document.getElementById("copy-year").textContent = new Date().getFullYear();
     bindNavbar();
     window.scrollTo({ top: 0 });
   };
